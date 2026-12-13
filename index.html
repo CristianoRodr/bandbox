@@ -502,24 +502,29 @@
       z-index: 3;
     }
 
-    body[data-theme="alice"] .slots {
+    body[data-theme="alice"] .slots,
+    body[data-theme="cyber"] .slots {
       inset:48px 18px 48px;
       grid-template-rows:minmax(0,1fr);
       align-items:center;
     }
-    body[data-theme="alice"] .slot-empty {
+    body[data-theme="alice"] .slot-empty,
+    body[data-theme="cyber"] .slot-empty {
       top:50%;
       bottom:auto;
       transform:translate(-50%,-50%);
     }
-    body[data-theme="alice"] .stage-character {
+    body[data-theme="alice"] .stage-character,
+    body[data-theme="cyber"] .stage-character {
       top:50%;
       bottom:auto;
       transform:translate(-50%,-50%);
       transform-origin:center;
     }
-    body[data-theme="alice"] .stage-character.beat { animation:characterBeatCentered .2s ease-out; }
-    body[data-theme="alice"] .character-art.has-sprite {
+    body[data-theme="alice"] .stage-character.beat,
+    body[data-theme="cyber"] .stage-character.beat { animation:characterBeatCentered .2s ease-out; }
+    body[data-theme="alice"] .character-art.has-sprite,
+    body[data-theme="cyber"] .character-art.has-sprite {
       --sprite-scale:.94;
       --sprite-beat-scale:.98;
       top:50%;
@@ -529,7 +534,8 @@
       transform:translate(-50%,-50%) scale(var(--sprite-scale));
       transform-origin:center;
     }
-    body[data-theme="alice"] .stage-character.beat .character-art.has-sprite {
+    body[data-theme="alice"] .stage-character.beat .character-art.has-sprite,
+    body[data-theme="cyber"] .stage-character.beat .character-art.has-sprite {
       animation:aliceSpriteDance .36s ease-in-out;
     }
     .alice-vector { display:block; width:100%; height:100%; overflow:visible; }
@@ -553,16 +559,20 @@
     }
     .alice-svg-arm.left { transform-origin:11% 72%; }
     .alice-svg-arm.right { transform-origin:89% 72%; }
-    body[data-theme="alice"] .stage-character.beat .alice-svg-arm.left { animation:aliceArmLeft .42s ease-in-out; }
-    body[data-theme="alice"] .stage-character.beat .alice-svg-arm.right { animation:aliceArmRight .42s ease-in-out; }
+    body[data-theme="alice"] .stage-character.beat .alice-svg-arm.left,
+    body[data-theme="cyber"] .stage-character.beat .alice-svg-arm.left { animation:aliceArmLeft .42s ease-in-out; }
+    body[data-theme="alice"] .stage-character.beat .alice-svg-arm.right,
+    body[data-theme="cyber"] .stage-character.beat .alice-svg-arm.right { animation:aliceArmRight .42s ease-in-out; }
     .alice-mouth-open,
     .alice-mouth-closed {
       transform-box:fill-box;
       transform-origin:center;
     }
     .alice-mouth-open { opacity:0; transform:scaleY(.08); }
-    body[data-theme="alice"] .stage-character.beat .alice-mouth-open { animation:aliceMouthTalk .24s ease-in-out; }
-    body[data-theme="alice"] .stage-character.beat .alice-mouth-closed { animation:aliceSmileTalk .24s ease-in-out; }
+    body[data-theme="alice"] .stage-character.beat .alice-mouth-open,
+    body[data-theme="cyber"] .stage-character.beat .alice-mouth-open { animation:aliceMouthTalk .24s ease-in-out; }
+    body[data-theme="alice"] .stage-character.beat .alice-mouth-closed,
+    body[data-theme="cyber"] .stage-character.beat .alice-mouth-closed { animation:aliceSmileTalk .24s ease-in-out; }
     .stage-character[data-index="0"] { --blink-delay:.2s; }
     .stage-character[data-index="1"] { --blink-delay:.8s; }
     .stage-character[data-index="2"] { --blink-delay:1.4s; }
@@ -1186,13 +1196,15 @@
       .theme-list { grid-template-columns:repeat(10, 88px); }
       .stage-wrap { min-height:350px; }
       .slots { inset:38px 8px 12px; gap:3px; }
-      body[data-theme="alice"] .slots { inset:38px 8px 38px; }
+      body[data-theme="alice"] .slots,
+      body[data-theme="cyber"] .slots { inset:38px 8px 38px; }
       .slot { height:290px; }
       .stage-character { width:94px; height:220px; }
       .character-art { transform:translateX(-50%) scale(.78); transform-origin:50% 100%; }
       .character-art.has-sprite { width:96px; }
       .selection-panel { grid-template-columns:34px 1fr 34px; }
-      body[data-theme="alice"] .character-art.has-sprite {
+      body[data-theme="alice"] .character-art.has-sprite,
+      body[data-theme="cyber"] .character-art.has-sprite {
         --sprite-scale:.74;
         --sprite-beat-scale:.78;
         width:108px;
@@ -1228,16 +1240,23 @@
         grid-template-rows:repeat(2, 1fr);
         align-items:end;
       }
-      body[data-theme="alice"] .slots {
+      body[data-theme="alice"] .slots,
+      body[data-theme="cyber"] .slots {
         inset:48px 6px 74px;
         grid-template-rows:repeat(2,minmax(0,1fr));
         grid-template-columns:repeat(12,minmax(0,1fr));
       }
-      body[data-theme="alice"] .slot { height:100%; }
-      body[data-theme="alice"] .slot:nth-child(-n+4) { grid-column:span 3; }
-      body[data-theme="alice"] .slot:nth-child(5) { grid-column:1/span 4; }
-      body[data-theme="alice"] .slot:nth-child(6) { grid-column:5/span 4; }
-      body[data-theme="alice"] .slot:nth-child(7) { grid-column:9/span 4; }
+      body[data-theme="cyber"] .slots { inset:48px 6px 8px; }
+      body[data-theme="alice"] .slot,
+      body[data-theme="cyber"] .slot { height:100%; }
+      body[data-theme="alice"] .slot:nth-child(-n+4),
+      body[data-theme="cyber"] .slot:nth-child(-n+4) { grid-column:span 3; }
+      body[data-theme="alice"] .slot:nth-child(5),
+      body[data-theme="cyber"] .slot:nth-child(5) { grid-column:1/span 4; }
+      body[data-theme="alice"] .slot:nth-child(6),
+      body[data-theme="cyber"] .slot:nth-child(6) { grid-column:5/span 4; }
+      body[data-theme="alice"] .slot:nth-child(7),
+      body[data-theme="cyber"] .slot:nth-child(7) { grid-column:9/span 4; }
       .slot { height:150px; }
       .slot-empty { bottom:14px; width:56px; height:56px; }
       .stage-character {
@@ -1245,7 +1264,8 @@
         width:78px;
         height:160px;
       }
-      body[data-theme="alice"] .stage-character { width:74px; height:140px; }
+      body[data-theme="alice"] .stage-character,
+      body[data-theme="cyber"] .stage-character { width:74px; height:140px; }
       .character-art {
         bottom:-2px;
         transform:translateX(-50%) scale(.58);
@@ -1266,7 +1286,8 @@
         text-overflow:ellipsis;
       }
       .scene-decor { top:20px; right:55%; left:3%; justify-content:flex-start; gap:8px; font-size:.9rem; }
-      body[data-theme="alice"] .character-art.has-sprite {
+      body[data-theme="alice"] .character-art.has-sprite,
+      body[data-theme="cyber"] .character-art.has-sprite {
         --sprite-scale:.60;
         --sprite-beat-scale:.64;
         width:112px;
@@ -1286,7 +1307,8 @@
     }
 
     @media (max-width: 340px) {
-      body[data-theme="alice"] .character-art.has-sprite {
+      body[data-theme="alice"] .character-art.has-sprite,
+      body[data-theme="cyber"] .character-art.has-sprite {
         --sprite-scale:.55;
         --sprite-beat-scale:.59;
       }
@@ -1294,9 +1316,11 @@
 
     @media (max-width: 300px) {
       .stage-character,
-      body[data-theme="alice"] .stage-character { width:56px; }
+      body[data-theme="alice"] .stage-character,
+      body[data-theme="cyber"] .stage-character { width:56px; }
       .character-art { transform:translateX(-50%) scale(.48); }
-      body[data-theme="alice"] .character-art.has-sprite {
+      body[data-theme="alice"] .character-art.has-sprite,
+      body[data-theme="cyber"] .character-art.has-sprite {
         --sprite-scale:.50;
         --sprite-beat-scale:.54;
       }
@@ -1394,7 +1418,14 @@
         { id:'alice-cat', name:'Gata Sol', species:'cat', role:'melody', sprite:'yellowCat', themeOnly:'alice', instrument:'🎵', tint:'#fff5a8', color:'#ffdb26' },
         { id:'alice-disco', name:'Disco', species:'disco', role:'drums', sprite:'disco', themeOnly:'alice', instrument:'🎙️', tint:'#e8edf8', color:'#34486f' },
         { id:'alice-vengeance', name:'Vingança', species:'split', role:'effect', sprite:'splitTwin', themeOnly:'alice', instrument:'✨', tint:'#f7e9f8', color:'#aa68c9' },
-        { id:'alice-sisterum', name:'Sisterum', species:'sun', role:'melody', sprite:'sunSister', themeOnly:'alice', instrument:'☀️', tint:'#efffdb', color:'#c8ff6d' }
+        { id:'alice-sisterum', name:'Sisterum', species:'sun', role:'melody', sprite:'sunSister', themeOnly:'alice', instrument:'☀️', tint:'#efffdb', color:'#c8ff6d' },
+        { id:'cyber-bytebot', name:'Byte-Bot', species:'robot', role:'drums', sprite:'cyberBot', themeOnly:'cyber', instrument:'🥁', tint:'#dffaff', color:'#63e8eb' },
+        { id:'cyber-ziggy', name:'Ziggy Raposa', species:'fox', role:'percussion', sprite:'cyberFox', themeOnly:'cyber', instrument:'🪇', tint:'#fff0df', color:'#ff875c' },
+        { id:'cyber-nix', name:'Nix Gata', species:'cat', role:'bass', sprite:'cyberCat', themeOnly:'cyber', instrument:'🎸', tint:'#dffbff', color:'#55dce8' },
+        { id:'cyber-luma', name:'Luma Coelha', species:'bunny', role:'chord', sprite:'cyberBunny', themeOnly:'cyber', instrument:'🎹', tint:'#f7eaff', color:'#c397ff' },
+        { id:'cyber-vega', name:'Vega Mariposa', species:'moth', role:'effect', sprite:'cyberMoth', themeOnly:'cyber', instrument:'✨', tint:'#ffe8f8', color:'#f267d0' },
+        { id:'cyber-pixel', name:'Pixel Cão', species:'dog', role:'melody', sprite:'cyberPup', themeOnly:'cyber', instrument:'🎛️', tint:'#f4ffdc', color:'#b6e752' },
+        { id:'cyber-nova', name:'Nova Neon', species:'star', role:'melody', sprite:'cyberNova', themeOnly:'cyber', sings:true, instrument:'🎤', tint:'#ece8ff', color:'#8e75ff' }
       ];
 
       const makeScale = intervals => intervals.map(note => 261.63 * Math.pow(2, note / 12));
@@ -1675,7 +1706,14 @@
           yellowCat:{ fur:'#ffe21b', face:'#ffe21b', inner:'#ff74b5', cheek:'#fa78b6' },
           disco:{ fur:'#34486f', face:'#34486f', inner:'#8060a5', cheek:'#906a91' },
           splitTwin:{ fur:'#8b59b4', face:'#f276ca', inner:'#f28bd1', cheek:'#f5a1d3' },
-          sunSister:{ fur:'#c8ff6d', face:'#c8ff6d', inner:'#a8ed67', cheek:'#ff9dbf' }
+          sunSister:{ fur:'#c8ff6d', face:'#c8ff6d', inner:'#a8ed67', cheek:'#ff9dbf' },
+          cyberCat:{ fur:'#53dce8', face:'#b9fbff', inner:'#ff65d5', cheek:'#ff8cde' },
+          cyberFox:{ fur:'#ff8653', face:'#ffe0bf', inner:'#58edf2', cheek:'#ff85cc' },
+          cyberBunny:{ fur:'#bf98ff', face:'#eadcff', inner:'#ff63cb', cheek:'#ff8ed8' },
+          cyberBot:{ fur:'#7388a8', face:'#d6f1ff', inner:'#55f1e7', cheek:'#80f2ee' },
+          cyberMoth:{ fur:'#ed67cf', face:'#ffe0f4', inner:'#8ef5e9', cheek:'#ff8bd6' },
+          cyberPup:{ fur:'#b5df53', face:'#f0ffbd', inner:'#51e9db', cheek:'#ff86cd' },
+          cyberNova:{ fur:'#7762f3', face:'#cfc8ff', inner:'#ffdc57', cheek:'#ff82d2' }
         };
         const palette = palettes[character.sprite];
         const outline = '#11100f';
@@ -1738,6 +1776,69 @@
         let accessory = '';
 
         switch (sprite) {
+          case 'cyberCat':
+            ears = `<path d="M37 73 L34 20 Q55 31 69 58Z M123 73 L126 20 Q105 31 91 58Z" fill="${palette.fur}" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/><path d="M43 57 L41 31 L61 60Z M117 57 L119 31 L99 60Z" fill="${palette.inner}"/>`;
+            tail = `<path d="M124 209 Q151 218 151 190 Q150 176 138 178" fill="none" stroke="${outline}" stroke-width="10" stroke-linecap="round"/><path d="M124 209 Q151 218 151 190 Q150 176 138 178" fill="none" stroke="${palette.inner}" stroke-width="5" stroke-linecap="round"/>`;
+            forehead = `<path d="M67 52 L74 45 L80 52 L87 45 L94 52" fill="none" stroke="${palette.inner}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="50" r="3" fill="${palette.inner}"/>`;
+            nose = `<path d="M74 113 Q80 108 86 113 L80 119Z" fill="${palette.inner}" stroke="${outline}" stroke-width="2"/>`;
+            details = `<path d="M39 116 L25 111 M39 122 L23 122 M121 116 L135 111 M121 122 L137 122" fill="none" stroke="${palette.inner}" stroke-width="3" stroke-linecap="round"/>`;
+            accessory = `<g><path d="M30 80 Q24 66 34 58 M130 80 Q136 66 126 58" fill="none" stroke="${outline}" stroke-width="7" stroke-linecap="round"/><path d="M30 80 Q24 66 34 58 M130 80 Q136 66 126 58" fill="none" stroke="${palette.inner}" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="58" r="4" fill="${palette.inner}"/><circle cx="126" cy="58" r="4" fill="${palette.inner}"/></g>`;
+            break;
+          case 'cyberFox':
+            ears = `<path d="M38 78 L27 19 Q54 28 70 60Z M122 78 L133 19 Q106 28 90 60Z" fill="${palette.fur}" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/><path d="M40 57 L34 31 L60 62Z M120 57 L126 31 L100 62Z" fill="${palette.inner}"/>`;
+            tail = `<path d="M124 211 Q151 209 149 181 Q146 160 132 154 Q143 174 124 184Z" fill="${palette.fur}" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/><path d="M133 174 Q144 184 140 195 Q133 202 124 202" fill="none" stroke="${palette.inner}" stroke-width="5" stroke-linecap="round"/>`;
+            facePatch = `<path d="M80 76 L116 102 Q108 132 80 140 Q52 132 44 102Z" fill="${palette.face}"/>`;
+            forehead = `<path d="M66 54 L80 47 L94 54" fill="none" stroke="${palette.inner}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+            nose = `<path d="M74 114 Q80 108 86 114 L80 121Z" fill="${outline}"/>`;
+            mouthPath = 'M80 121 Q74 128 68 123 M80 121 Q86 128 92 123';
+            accessory = `<path d="M65 39 Q80 27 95 39" fill="none" stroke="${outline}" stroke-width="6" stroke-linecap="round"/><path d="M66 39 Q80 30 94 39" fill="none" stroke="${palette.inner}" stroke-width="3" stroke-linecap="round"/>`;
+            break;
+          case 'cyberBunny':
+            ears = `<path d="M51 69 Q39 47 45 12 Q48 4 56 13 Q70 38 68 68Z M109 69 Q121 47 115 12 Q112 4 104 13 Q90 38 92 68Z" fill="${palette.fur}" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/><path d="M54 53 Q46 35 50 19 Q62 39 62 57Z M106 53 Q114 35 110 19 Q98 39 98 57Z" fill="${palette.inner}"/>`;
+            forehead = `<path d="M70 53 L80 43 L90 53 L80 63Z" fill="${palette.inner}" stroke="${outline}" stroke-width="4" stroke-linejoin="round"/><circle cx="80" cy="52" r="3" fill="#fff"/>`;
+            tail = `<circle cx="130" cy="218" r="14" fill="${palette.inner}" stroke="${outline}" stroke-width="6"/>`;
+            hasCollar = false;
+            break;
+          case 'cyberBot':
+            ears = `<path d="M80 42 L80 23 M67 23 H93" fill="none" stroke="${outline}" stroke-width="7" stroke-linecap="round"/><path d="M80 42 L80 23 M67 23 H93" fill="none" stroke="${palette.inner}" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="17" r="8" fill="${palette.inner}" stroke="${outline}" stroke-width="4"/>`;
+            headPath = 'M37 72 Q37 43 63 42 L97 42 Q123 43 123 72 L123 112 Q122 143 80 149 Q38 143 37 112Z';
+            headFill = palette.face;
+            lidFill = palette.face;
+            eyeY = 88;
+            eyeRx = 17;
+            eyeRy = 18;
+            pupilRx = 9;
+            pupilRy = 12;
+            forehead = `<path d="M60 54 H100 M64 61 H73 M87 61 H96" fill="none" stroke="${palette.inner}" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="55" r="3" fill="${palette.inner}"/>`;
+            nose = `<circle cx="80" cy="113" r="5" fill="${palette.inner}" stroke="${outline}" stroke-width="2"/>`;
+            mouthPath = 'M68 124 H92';
+            openMouth = '<rect x="69" y="120" width="22" height="16" rx="6" fill="#171313" stroke="#11100f" stroke-width="4"/><path d="M74 131 H86" stroke="#55f1e7" stroke-width="3" stroke-linecap="round"/>';
+            bodyDetails = `<rect x="61" y="180" width="38" height="26" rx="8" fill="${palette.face}" stroke="${outline}" stroke-width="5"/><path d="M68 191 H92 M74 199 H86" stroke="${palette.inner}" stroke-width="4" stroke-linecap="round"/>`;
+            hasCollar = false;
+            pawPads = false;
+            break;
+          case 'cyberMoth':
+            ears = `<path d="M62 46 Q46 23 48 16 Q65 17 75 43 M98 46 Q114 23 112 16 Q95 17 85 43" fill="none" stroke="${outline}" stroke-width="7" stroke-linecap="round"/><path d="M62 46 Q46 23 48 16 Q65 17 75 43 M98 46 Q114 23 112 16 Q95 17 85 43" fill="none" stroke="${palette.inner}" stroke-width="3" stroke-linecap="round"/>`;
+            mane = `<path d="M43 71 Q18 43 17 68 Q15 87 36 96 Q12 107 27 126 Q42 139 57 124 L80 143 L103 124 Q118 139 133 126 Q148 107 124 96 Q145 87 143 68 Q142 43 117 71 L104 61 Q91 55 80 66 Q69 55 56 61Z" fill="${palette.fur}" stroke="${outline}" stroke-width="6" stroke-linejoin="round"/><path d="M26 70 Q37 75 41 91 M134 70 Q123 75 119 91" fill="none" stroke="${palette.inner}" stroke-width="4" stroke-linecap="round"/>`;
+            facePatch = `<ellipse cx="80" cy="110" rx="28" ry="31" fill="${palette.face}"/>`;
+            forehead = `<path d="M73 56 Q80 48 87 56" fill="none" stroke="${palette.inner}" stroke-width="5" stroke-linecap="round"/>`;
+            hasCollar = false;
+            break;
+          case 'cyberPup':
+            ears = `<path d="M38 53 Q17 45 20 82 Q22 110 44 118 Q57 115 53 89Z M122 53 Q143 45 140 82 Q138 110 116 118 Q103 115 107 89Z" fill="${palette.fur}" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/><path d="M29 70 Q29 97 43 105 M131 70 Q131 97 117 105" fill="none" stroke="${palette.inner}" stroke-width="4" stroke-linecap="round"/>`;
+            tail = `<path d="M125 211 Q151 210 148 183" fill="none" stroke="${outline}" stroke-width="10" stroke-linecap="round"/><path d="M125 211 Q151 210 148 183" fill="none" stroke="${palette.inner}" stroke-width="5" stroke-linecap="round"/>`;
+            facePatch = `<ellipse cx="80" cy="115" rx="30" ry="19" fill="${palette.face}"/>`;
+            nose = `<ellipse cx="80" cy="108" rx="7" ry="5" fill="${palette.inner}" stroke="${outline}" stroke-width="3"/>`;
+            mouthPath = 'M80 115 Q74 125 67 120 M80 115 Q86 125 93 120';
+            forehead = '';
+            break;
+          case 'cyberNova':
+            mane = `<path d="M80 16 L91 40 L112 26 L109 52 L137 52 L119 72 L145 87 L119 99 L137 121 L109 123 L112 151 L91 137 L80 163 L69 137 L48 151 L51 123 L23 121 L41 99 L15 87 L41 72 L23 52 L51 52 L48 26 L69 40Z" fill="${palette.fur}" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/>`;
+            ears = `<path d="M38 48 Q80 13 122 48" fill="none" stroke="${outline}" stroke-width="9" stroke-linecap="round"/><path d="M38 48 Q80 13 122 48" fill="none" stroke="${palette.inner}" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="22" r="7" fill="${palette.inner}" stroke="${outline}" stroke-width="4"/>`;
+            forehead = `<path d="M80 46 L84 54 L93 55 L86 61 L88 70 L80 65 L72 70 L74 61 L67 55 L76 54Z" fill="${palette.inner}" stroke="${outline}" stroke-width="3" stroke-linejoin="round"/>`;
+            bodyDetails = `<path d="M80 170 L87 183 L102 185 L91 195 L94 210 L80 203 L66 210 L69 195 L58 185 L73 183Z" fill="${palette.inner}" stroke="${outline}" stroke-width="4" stroke-linejoin="round"/>`;
+            hasCollar = false;
+            break;
           case 'disco':
             ears = `<path d="M80 35 L80 28" stroke="${outline}" stroke-width="6" stroke-linecap="round"/><ellipse cx="80" cy="15" rx="19" ry="13" fill="#263954" stroke="${outline}" stroke-width="5"/><circle cx="69" cy="12" r="3" fill="#64d8ff"/><circle cx="77" cy="8" r="3" fill="#f174cd"/><circle cx="85" cy="12" r="3" fill="#a5efef"/><circle cx="93" cy="9" r="2.8" fill="#fff"/><circle cx="74" cy="19" r="2.5" fill="#fff"/><circle cx="84" cy="20" r="3" fill="#5f94e3"/><circle cx="92" cy="17" r="2.4" fill="#ef8de0"/>`;
             bodyDetails = `<path d="M47 148 L113 148 L105 193 L80 173 L55 193Z" fill="#72549a" stroke="${outline}" stroke-width="5" stroke-linejoin="round"/><path d="M26 197 Q80 208 134 197" fill="none" stroke="${outline}" stroke-width="6"/>`;

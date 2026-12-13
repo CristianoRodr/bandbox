@@ -16,6 +16,12 @@ Em telas pequenas, deslize os temas e personagens horizontalmente. Use as setas 
 
 A gravação fica somente na memória da página e não é enviada; ela é apagada ao atualizar ou fechar a página. O acesso ao microfone requer uma conexão segura, como o site publicado em HTTPS ou `localhost`.
 
+## Missões e segredos musicais
+
+O palco reage ao número de personagens tocando: o brilho aumenta conforme a banda cresce e diminui quando todos são silenciados. As missões propõem desafios simples, como montar um trio, misturar quatro papéis e preencher os sete espaços. Troque de missão quando quiser; não há respostas erradas.
+
+Descubra três combinações: batida ou percussão com baixo e melodia; acordes com melodia e efeitos; ou uma banda completa com sete personagens ativos. Missões concluídas e segredos encontrados ficam registrados apenas enquanto a página estiver aberta.
+
 ## Bichos do Beat
 
 O mundo **Bichos do Beat** traz sete personagens originais com batida, percussão, baixo, acordes, melodia, efeitos e voz. Cada um tem animação e timbre próprios; a música usa um groove sincopado novo, sincronizado pelo sequenciador.

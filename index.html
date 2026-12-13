@@ -310,6 +310,16 @@
     body[data-theme="arcade"] .stage-wrap { image-rendering:pixelated; border-radius:10px; }
     body[data-theme="ocean"] .scene-decor { animation:floatDecor 4s ease-in-out infinite alternate; }
     body[data-theme="carnival"] .scene-decor { animation:floatDecor 1.8s ease-in-out infinite alternate; }
+    .stage-wrap[data-band-level] { transition:box-shadow .35s ease; }
+    .stage-wrap[data-band-level="1"] { box-shadow:var(--shadow), 0 0 0 1px var(--theme-accent); }
+    .stage-wrap[data-band-level="2"] { box-shadow:var(--shadow), 0 0 14px 2px var(--theme-accent); }
+    .stage-wrap[data-band-level="3"] { box-shadow:var(--shadow), 0 0 22px 4px var(--theme-accent); }
+    .stage-wrap[data-band-level="4"] { box-shadow:var(--shadow), 0 0 30px 6px var(--theme-accent); }
+    .stage-wrap .scene-decor span { transition:transform .35s ease, filter .35s ease; transform-origin:center; }
+    .stage-wrap[data-band-level="1"] .scene-decor span { transform:scale(1.05); }
+    .stage-wrap[data-band-level="2"] .scene-decor span { transform:scale(1.1); filter:brightness(1.08); }
+    .stage-wrap[data-band-level="3"] .scene-decor span { transform:scale(1.16); filter:brightness(1.15); }
+    .stage-wrap[data-band-level="4"] .scene-decor span { transform:scale(1.22); filter:brightness(1.22); }
     body[data-theme="cyber"] .character-art { filter:drop-shadow(0 0 7px var(--theme-accent)); }
     body[data-theme="beat"] .character-art { filter:drop-shadow(0 4px 8px rgba(70,54,112,.25)); }
     body[data-theme="anime"] .headphones { border-color:#ffcf74; }
@@ -1060,6 +1070,123 @@
       color:#9e2941;
     }
 
+    .experience-panel {
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0, 1fr));
+      gap:10px;
+      margin-top:10px;
+    }
+    .experience-card {
+      min-width:0;
+      padding:12px 14px;
+      border:2px solid rgba(255,255,255,.92);
+      border-radius:20px;
+      background:rgba(255,255,255,.78);
+      box-shadow:0 8px 18px rgba(91,75,111,.08);
+    }
+    .experience-card.is-complete { border-color:var(--theme-accent); }
+    .experience-card-heading {
+      display:flex;
+      align-items:center;
+      gap:9px;
+      min-width:0;
+    }
+    .experience-card-icon {
+      display:grid;
+      flex:0 0 36px;
+      width:36px;
+      height:36px;
+      place-items:center;
+      border-radius:12px;
+      background:linear-gradient(135deg, #fff, var(--theme-accent));
+      font-size:1.1rem;
+    }
+    .experience-card-heading strong,
+    .experience-card-heading small { display:block; }
+    .experience-card-heading strong { font-size:.8rem; }
+    .experience-card-heading small {
+      margin-top:2px;
+      color:var(--muted);
+      font-size:.64rem;
+      line-height:1.25;
+    }
+    .experience-card h3 {
+      margin:9px 0 3px;
+      font-size:.88rem;
+    }
+    .experience-card-copy {
+      margin:0;
+      color:var(--muted);
+      font-size:.68rem;
+      line-height:1.35;
+    }
+    .mission-progress-track {
+      overflow:hidden;
+      height:8px;
+      margin-top:10px;
+      border-radius:999px;
+      background:#eee9f4;
+    }
+    .mission-progress-fill {
+      display:block;
+      width:0;
+      height:100%;
+      border-radius:inherit;
+      background:linear-gradient(90deg, var(--theme-accent), #b8dff1);
+      transition:width .25s ease;
+    }
+    .mission-footer {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-top:8px;
+    }
+    .mission-progress-text {
+      color:var(--muted);
+      font-size:.65rem;
+      font-weight:800;
+    }
+    .mission-next {
+      min-height:32px;
+      padding:5px 10px;
+      border:1px solid rgba(95,76,120,.16);
+      border-radius:10px;
+      background:#fff;
+      color:var(--ink);
+      font-size:.66rem;
+      font-weight:900;
+    }
+    .combo-list {
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+      min-height:34px;
+      margin-top:10px;
+    }
+    .combo-chip {
+      display:inline-flex;
+      align-items:center;
+      gap:5px;
+      padding:6px 9px;
+      border:1px solid rgba(120,98,145,.14);
+      border-radius:999px;
+      background:linear-gradient(135deg, #fff, var(--theme-accent));
+      color:var(--ink);
+      font-size:.65rem;
+      font-weight:900;
+      animation:comboReveal .3s ease both;
+    }
+    .combo-empty {
+      align-self:center;
+      color:var(--muted);
+      font-size:.68rem;
+    }
+    @keyframes comboReveal {
+      from { opacity:0; transform:scale(.88); }
+      to { opacity:1; transform:scale(1); }
+    }
+
     .selection-panel {
       position: relative;
       z-index: 10;
@@ -1377,6 +1504,8 @@
       .character-card { flex-basis:72px; min-width:72px; height:88px; }
       .bottom-controls { grid-template-columns:1fr; gap:7px; }
       .range-card { min-height:52px; }
+      .experience-panel { grid-template-columns:1fr; gap:7px; }
+      .experience-card { padding:10px 12px; }
       .recording-panel { align-items:stretch; flex-direction:column; gap:8px; }
       .recording-actions { display:grid; width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); }
       .recording-button { padding-right:6px; padding-left:6px; font-size:.68rem; white-space:normal; }
@@ -1428,7 +1557,7 @@
       <div class="theme-list" id="themeList" role="group" aria-label="Selecionar tema"></div>
     </section>
 
-    <section class="stage-wrap" aria-label="Palco musical">
+    <section class="stage-wrap" id="stageWrap" data-band-level="0" aria-label="Palco musical">
       <span class="cloud one"></span>
       <span class="cloud two"></span>
       <div class="scene-decor" id="sceneDecor" aria-hidden="true"></div>
@@ -1439,6 +1568,40 @@
         <span class="karaoke-hint" id="karaokeHint"></span>
       </div>
       <div class="slots" id="slots"></div>
+    </section>
+
+    <section class="experience-panel" aria-label="Missões e descobertas">
+      <article class="experience-card mission-card" id="missionCard" aria-labelledby="missionTitle">
+        <div class="experience-card-heading">
+          <span class="experience-card-icon" aria-hidden="true">🎯</span>
+          <div>
+            <strong>Missão musical</strong>
+            <small>Experimente sem medo de errar</small>
+          </div>
+        </div>
+        <h3 id="missionTitle">Monte um trio musical</h3>
+        <p class="experience-card-copy" id="missionDescription">Cada integrante também faz o palco brilhar.</p>
+        <div class="mission-progress-track" id="missionProgressBar" role="progressbar" aria-label="Progresso da missão" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+          <span class="mission-progress-fill" id="missionProgressFill"></span>
+        </div>
+        <div class="mission-footer">
+          <span class="mission-progress-text" id="missionProgressText" role="status">0 de 3 personagens</span>
+          <button class="mission-next" id="nextMission" type="button">Trocar missão</button>
+        </div>
+      </article>
+      <article class="experience-card" aria-labelledby="comboHeading">
+        <div class="experience-card-heading">
+          <span class="experience-card-icon" aria-hidden="true">✨</span>
+          <div>
+            <strong id="comboHeading">Segredos musicais</strong>
+            <small id="comboCount">0 de 3 descobertos</small>
+          </div>
+        </div>
+        <p class="experience-card-copy">Misture personagens e papéis diferentes para revelar surpresas.</p>
+        <div class="combo-list" id="comboList" aria-live="polite">
+          <span class="combo-empty" id="comboEmpty">Adicione personagens para começar a descobrir.</span>
+        </div>
+      </article>
     </section>
 
     <section class="recording-panel" id="recordingPanel" aria-label="Gravar um som para a banda">
@@ -1549,6 +1712,16 @@
       const themeList = document.querySelector('#themeList');
       const sceneDecor = document.querySelector('#sceneDecor');
       const sceneTitle = document.querySelector('#sceneTitle');
+      const stageWrap = document.querySelector('#stageWrap');
+      const missionCard = document.querySelector('#missionCard');
+      const missionTitle = document.querySelector('#missionTitle');
+      const missionDescription = document.querySelector('#missionDescription');
+      const missionProgressBar = document.querySelector('#missionProgressBar');
+      const missionProgressFill = document.querySelector('#missionProgressFill');
+      const missionProgressText = document.querySelector('#missionProgressText');
+      const nextMission = document.querySelector('#nextMission');
+      const comboCount = document.querySelector('#comboCount');
+      const comboList = document.querySelector('#comboList');
       const toast = document.querySelector('#toast');
       const karaokeDisplay = document.querySelector('#karaokeDisplay');
       const karaokeWords = document.querySelector('#karaokeWords');
@@ -1618,6 +1791,55 @@
         minor:[[0,3,7],[8,12,15]],
         dorian:[[0,3,7],[5,9,12]]
       };
+      const secretCombos = [
+        {
+          id:'groove-trio', icon:'🥁', name:'Trio em harmonia',
+          unlocked: state => (state.roles.has('drums') || state.roles.has('percussion'))
+            && state.roles.has('bass') && state.roles.has('melody')
+        },
+        {
+          id:'chord-sparkle', icon:'🎹', name:'Brilho de acordes',
+          unlocked: state => state.roles.has('chord') && state.roles.has('melody') && state.roles.has('effect')
+        },
+        {
+          id:'full-band', icon:'🎉', name:'Banda completa',
+          unlocked: state => state.activeCount === 7
+        }
+      ];
+      const missions = [
+        {
+          id:'trio', title:'Monte um trio musical',
+          description:'Adicione três personagens e veja o palco ganhar vida.',
+          target:3, unit:'personagens',
+          progress:state => state.activeCount,
+          complete:state => state.activeCount >= 3
+        },
+        {
+          id:'roles', title:'Misture quatro papéis',
+          description:'Combine quatro funções musicais diferentes.',
+          target:4, unit:'papéis diferentes',
+          progress:state => state.roles.size,
+          complete:state => state.roles.size >= 4
+        },
+        {
+          id:'full-stage', title:'Encha o palco',
+          description:'Monte uma banda com os sete espaços ocupados e tocando.',
+          target:7, unit:'personagens',
+          progress:state => state.activeCount,
+          complete:state => state.activeCount === 7
+        },
+        {
+          id:'secret', title:'Descubra um segredo',
+          description:'Experimente combinações de personagens para revelar uma surpresa.',
+          target:1, unit:'segredo',
+          progress:state => state.discoveredCount,
+          complete:state => state.discoveredCount > 0
+        }
+      ];
+      const discoveredCombos = new Set();
+      const completedMissions = new Set();
+      let missionIndex = 0;
+      let experienceToastTimer = null;
 
       function activeCharacters() {
         const themeRoster = characters.filter(character => character.themeOnly === currentTheme.id);
@@ -1625,6 +1847,76 @@
         return recordedBuffer
           ? [...roster, characters.find(character => character.id === 'user-recording')]
           : roster;
+      }
+
+      function renderDiscoveredCombos() {
+        const foundCombos = secretCombos.filter(combo => discoveredCombos.has(combo.id));
+        comboCount.textContent = `${foundCombos.length} de ${secretCombos.length} descobertos`;
+        comboList.textContent = '';
+        if (!foundCombos.length) {
+          const empty = document.createElement('span');
+          empty.className = 'combo-empty';
+          empty.textContent = 'Adicione personagens para começar a descobrir.';
+          comboList.append(empty);
+          return;
+        }
+        foundCombos.forEach(combo => {
+          const badge = document.createElement('span');
+          badge.className = 'combo-chip';
+          badge.textContent = `${combo.icon} ${combo.name}`;
+          comboList.append(badge);
+        });
+      }
+
+      function updateBandExperience() {
+        const audibleCharacters = masterMuted || volume === 0
+          ? []
+          : slots
+            .filter(data => data && !data.muted)
+            .map(data => characters.find(character => character.id === data.id))
+            .filter(Boolean);
+        const roles = new Set(audibleCharacters.map(character => character.role));
+        const activeCount = audibleCharacters.length;
+        stageWrap.dataset.bandLevel = String(Math.min(4, Math.ceil(activeCount / 2)));
+        const experience = { activeCount, roles, discoveredCount:discoveredCombos.size };
+        let announcement = '';
+        let newComboFound = false;
+
+        secretCombos.forEach(combo => {
+          if (!discoveredCombos.has(combo.id) && combo.unlocked(experience)) {
+            discoveredCombos.add(combo.id);
+            newComboFound = true;
+            if (!announcement) announcement = `Segredo descoberto: ${combo.name}! ✨`;
+          }
+        });
+        experience.discoveredCount = discoveredCombos.size;
+        if (newComboFound) renderDiscoveredCombos();
+
+        const mission = missions[missionIndex];
+        const missionJustCompleted = mission.complete(experience) && !completedMissions.has(mission.id);
+        if (missionJustCompleted) {
+          completedMissions.add(mission.id);
+          if (!announcement) announcement = `Missão concluída: ${mission.title}! ✨`;
+        }
+        const complete = completedMissions.has(mission.id);
+        const progress = complete ? mission.target : Math.min(mission.target, mission.progress(experience));
+        missionTitle.textContent = mission.title;
+        missionDescription.textContent = mission.description;
+        missionProgressBar.setAttribute('aria-valuemax', String(mission.target));
+        missionProgressBar.setAttribute('aria-valuenow', String(progress));
+        missionProgressFill.style.width = `${Math.round(progress / mission.target * 100)}%`;
+        missionProgressText.textContent = complete
+          ? 'Missão concluída! ✨'
+          : `${progress} de ${mission.target} ${mission.unit}`;
+        missionCard.classList.toggle('is-complete', complete);
+        nextMission.textContent = complete ? 'Próxima missão' : 'Trocar missão';
+
+        if (announcement) {
+          toast.textContent = announcement;
+          toast.classList.add('show');
+          clearTimeout(experienceToastTimer);
+          experienceToastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+        }
       }
 
       function renderAliceLyrics(activeWord = -1, singing = false) {
@@ -1773,6 +2065,7 @@
           if (data) renderSlot(index);
         });
         renderAliceLyrics();
+        updateBandExperience();
         if (announce) {
           buildCharacterStrip();
           statusText.textContent = `Tema: ${theme.name}`;
@@ -1805,6 +2098,7 @@
         });
         updateAllCharacterCards();
         renderAliceLyrics();
+        updateBandExperience();
         ensureAudio();
         status.classList.add('playing');
         statusText.textContent = 'Nova mistura pronta!';
@@ -2312,6 +2606,7 @@
         renderSlot(index);
         updateCharacterCard(id);
         renderAliceLyrics();
+        updateBandExperience();
         if (replacedId && replacedId !== id) updateCharacterCard(replacedId);
         status.classList.add('playing');
         statusText.textContent = `${character.name} entrou na banda`;
@@ -2357,6 +2652,7 @@
           }
           renderSlot(index);
           renderAliceLyrics();
+          updateBandExperience();
         });
         slot.append(stage);
       }
@@ -2372,6 +2668,7 @@
         renderSlot(index);
         renderAliceLyrics();
         if (character) updateCharacterCard(character.id);
+        updateBandExperience();
         if (!slots.some(Boolean)) stopIfEmpty();
       }
 
@@ -2907,6 +3204,7 @@
         updateAllCharacterCards();
         renderAliceLyrics();
         stopIfEmpty();
+        updateBandExperience();
         statusText.textContent = 'Palco limpinho';
         setTimeout(() => statusText.textContent = 'Pronto para tocar', 1200);
       });
@@ -2916,11 +3214,17 @@
         if (masterMuted) stopAliceSinging();
         if (masterGain) masterGain.gain.setTargetAtTime(masterMuted ? 0 : volume, audioContext.currentTime, .02);
         renderAliceLyrics();
+        updateBandExperience();
         event.currentTarget.textContent = masterMuted ? '🔇' : '🔊';
+        event.currentTarget.setAttribute('aria-label', masterMuted ? 'Ativar som' : 'Mutar tudo');
         event.currentTarget.title = masterMuted ? 'Ativar som' : 'Mutar tudo';
       });
 
       document.querySelector('#randomize').addEventListener('click', randomizeBand);
+      nextMission.addEventListener('click', () => {
+        missionIndex = (missionIndex + 1) % missions.length;
+        updateBandExperience();
+      });
 
       recordToggle.addEventListener('click', toggleUserRecording);
       recordPreview.addEventListener('click', () => {
@@ -2952,6 +3256,7 @@
         if (volume === 0) stopAliceSinging();
         if (masterGain && !masterMuted) masterGain.gain.setTargetAtTime(volume, audioContext.currentTime, .02);
         renderAliceLyrics();
+        updateBandExperience();
       });
 
       const bpmRange = document.querySelector('#bpmRange');
@@ -2968,6 +3273,7 @@
       buildSlots();
       buildCharacterStrip();
       renderAliceLyrics();
+      updateBandExperience();
       setTimeout(() => toast.classList.add('show'), 500);
       setTimeout(() => toast.classList.remove('show'), 3000);
     })();

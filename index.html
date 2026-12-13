@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#f8efff">
   <title>Melody Mates — Mixer Musical Interativo</title>
   <style>
@@ -1002,10 +1002,13 @@
     }
 
     .character-strip {
-      display: grid;
-      grid-template-columns: repeat(12, minmax(74px, 1fr));
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: stretch;
       gap: 8px;
+      min-width: 0;
       overflow-x: auto;
+      overflow-y: hidden;
       scrollbar-width: none;
       padding: 2px;
     }
@@ -1013,6 +1016,7 @@
 
     .character-card {
       position: relative;
+      flex: 0 0 74px;
       min-width: 74px;
       height: 94px;
       border: 2px solid transparent;
@@ -1177,7 +1181,7 @@
     }
 
     @media (max-width: 900px) {
-      .topbar { grid-template-columns:1fr auto; }
+      .topbar { grid-template-columns:minmax(0, 1fr) auto; }
       .status { display:none; }
       .theme-list { grid-template-columns:repeat(10, 88px); }
       .stage-wrap { min-height:350px; }
@@ -1188,7 +1192,6 @@
       .character-art { transform:translateX(-50%) scale(.78); transform-origin:50% 100%; }
       .character-art.has-sprite { width:96px; }
       .selection-panel { grid-template-columns:34px 1fr 34px; }
-      .character-strip { grid-template-columns:repeat(12, 82px); }
       body[data-theme="alice"] .character-art.has-sprite {
         --sprite-scale:.74;
         --sprite-beat-scale:.78;
@@ -1199,17 +1202,20 @@
 
     @media (max-width: 620px) {
       .app { width:calc(100% - 12px); padding-top:7px; }
-      .topbar { min-height:58px; }
-      .brand { font-size:1rem; }
-      .brand-badge { width:40px; height:40px; border-radius:13px; }
-      .controls { gap:5px; }
+      .topbar { min-height:58px; column-gap:6px; }
+      .brand { min-width:0; gap:8px; font-size:clamp(.85rem, 4vw, 1rem); }
+      .brand span:last-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+      .brand-badge { flex:0 0 38px; width:38px; height:38px; border-radius:13px; }
+      .controls { gap:4px; }
       .clear-button { width:42px; padding:0; font-size:0; }
       .clear-button::before { content:"🧹"; font-size:16px; }
       .party-button { width:42px; padding:0; font-size:0; }
       .party-button::before { content:"✨"; font-size:16px; }
 
       .theme-panel { margin-bottom:8px; padding:8px; border-radius:17px; }
-      .stage-wrap { min-height:385px; border-radius:24px; }
+      .theme-list { display:flex; flex-wrap:nowrap; min-width:0; }
+      .theme-button { flex:0 0 78px; min-height:58px; }
+      .stage-wrap { min-height:420px; border-radius:24px; }
       .karaoke-display { bottom:4px; width:calc(100% - 16px); gap:2px 6px; padding:4px 6px; }
       .karaoke-label { font-size:.55rem; }
       .karaoke-words { flex-basis:250px; gap:1px 3px; line-height:1.04; }
@@ -1223,7 +1229,7 @@
         align-items:end;
       }
       body[data-theme="alice"] .slots {
-        inset:54px 4px 54px;
+        inset:48px 6px 74px;
         grid-template-rows:repeat(2,minmax(0,1fr));
         grid-template-columns:repeat(12,minmax(0,1fr));
       }
@@ -1239,7 +1245,7 @@
         width:78px;
         height:160px;
       }
-      body[data-theme="alice"] .stage-character { height:150px; }
+      body[data-theme="alice"] .stage-character { width:74px; height:140px; }
       .character-art {
         bottom:-2px;
         transform:translateX(-50%) scale(.58);
@@ -1250,21 +1256,51 @@
         height:205px;
       }
       .tail { display:none; }
-      .remove-character { right:-8px; top:-13px; opacity:1; }
-      .scene-title { top:13px; right:8px; font-size:.65rem; }
-      .scene-decor { top:20px; right:170px; left:3%; font-size:1rem; }
+      .remove-character { right:-5px; top:-8px; width:22px; height:22px; opacity:1; }
+      .scene-title {
+        top:13px;
+        right:8px;
+        max-width:55%;
+        overflow:hidden;
+        font-size:.65rem;
+        text-overflow:ellipsis;
+      }
+      .scene-decor { top:20px; right:55%; left:3%; justify-content:flex-start; gap:8px; font-size:.9rem; }
       body[data-theme="alice"] .character-art.has-sprite {
-        --sprite-scale:.80;
-        --sprite-beat-scale:.84;
+        --sprite-scale:.60;
+        --sprite-beat-scale:.64;
         width:112px;
         height:205px;
       }
 
-      .selection-panel { margin-top:8px; border-radius:18px; }
-      .character-strip { grid-template-columns:repeat(12, 72px); }
-      .character-card { min-width:72px; height:88px; }
+      .selection-panel {
+        grid-template-columns:34px minmax(0, 1fr) 34px;
+        min-width:0;
+        margin-top:8px;
+        border-radius:18px;
+      }
+      .strip-arrow { width:34px; height:34px; }
+      .character-card { flex-basis:72px; min-width:72px; height:88px; }
       .bottom-controls { grid-template-columns:1fr; gap:7px; }
       .range-card { min-height:52px; }
+    }
+
+    @media (max-width: 340px) {
+      body[data-theme="alice"] .character-art.has-sprite {
+        --sprite-scale:.55;
+        --sprite-beat-scale:.59;
+      }
+    }
+
+    @media (max-width: 300px) {
+      .stage-character,
+      body[data-theme="alice"] .stage-character { width:56px; }
+      .character-art { transform:translateX(-50%) scale(.48); }
+      body[data-theme="alice"] .character-art.has-sprite {
+        --sprite-scale:.50;
+        --sprite-beat-scale:.54;
+      }
+      .slot-empty { width:46px; height:46px; }
     }
 
     @media (prefers-reduced-motion: reduce) {

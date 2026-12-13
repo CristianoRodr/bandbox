@@ -4,7 +4,7 @@ Jogo musical interativo kawaii em um único arquivo HTML.
 
 ## Acessar online
 
-[Abrir Melody Mates](https://cristianorodr.github.io/bandbox/)
+[Abrir BitBand](https://cristianorodr.github.io/bandbox/)
 
 Em telas pequenas, deslize os temas e personagens horizontalmente. Use as setas ao lado do elenco para percorrer os personagens.
 

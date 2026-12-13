@@ -995,6 +995,59 @@
     .species-hamster .ear { width:38px; height:38px; border-radius:50%; }
     .species-hamster .face-light { width:62px; }
 
+    .recording-panel {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      margin-top:10px;
+      padding:10px 12px;
+      border:2px solid rgba(255,255,255,.9);
+      border-radius:20px;
+      background:rgba(255,255,255,.76);
+      box-shadow:var(--shadow);
+    }
+    .recording-copy { display:flex; align-items:center; gap:10px; min-width:0; }
+    .recording-icon {
+      display:grid;
+      flex:0 0 40px;
+      width:40px;
+      height:40px;
+      place-items:center;
+      border-radius:14px;
+      background:rgba(169,155,217,.2);
+      font-size:1.25rem;
+    }
+    .recording-title { display:block; font-size:.8rem; font-weight:900; }
+    .recording-status {
+      margin:3px 0 0;
+      color:var(--muted);
+      font-size:.68rem;
+      line-height:1.35;
+    }
+    .recording-actions { display:flex; flex:0 0 auto; gap:6px; }
+    .recording-button {
+      min-height:38px;
+      padding:7px 10px;
+      border:1px solid rgba(95,76,120,.16);
+      border-radius:12px;
+      background:#fff;
+      color:var(--ink);
+      font-size:.72rem;
+      font-weight:900;
+      white-space:nowrap;
+    }
+    .recording-button.primary {
+      border-color:var(--theme-accent);
+      background:var(--theme-accent);
+    }
+    .recording-button:disabled { cursor:not-allowed; opacity:.45; }
+    .recording-panel.is-recording .recording-button.primary {
+      border-color:#e35d75;
+      background:#ffe3e9;
+      color:#9e2941;
+    }
+
     .selection-panel {
       position: relative;
       z-index: 10;
@@ -1304,6 +1357,10 @@
       .character-card { flex-basis:72px; min-width:72px; height:88px; }
       .bottom-controls { grid-template-columns:1fr; gap:7px; }
       .range-card { min-height:52px; }
+      .recording-panel { align-items:stretch; flex-direction:column; gap:8px; }
+      .recording-actions { display:grid; width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .recording-button { padding-right:6px; padding-left:6px; font-size:.68rem; white-space:normal; }
+      .recording-button.primary { grid-column:1 / -1; }
     }
 
     @media (max-width: 340px) {
@@ -1363,6 +1420,21 @@
       <div class="slots" id="slots"></div>
     </section>
 
+    <section class="recording-panel" id="recordingPanel" aria-label="Gravar um som para a banda">
+      <div class="recording-copy">
+        <span class="recording-icon" aria-hidden="true">🎙️</span>
+        <div>
+          <strong class="recording-title">Seu áudio na banda</strong>
+          <p class="recording-status" id="recordingStatus" role="status">Grave até 6 segundos; o áudio fica nesta sessão. Meu Som toca no primeiro tempo do compasso.</p>
+        </div>
+      </div>
+      <div class="recording-actions">
+        <button class="recording-button primary" id="recordToggle" type="button">🎙️ Gravar meu som</button>
+        <button class="recording-button" id="recordPreview" type="button" disabled>▶ Ouvir</button>
+        <button class="recording-button" id="recordClear" type="button" disabled>Apagar</button>
+      </div>
+    </section>
+
     <section class="selection-panel" aria-label="Seleção de personagens">
       <button class="strip-arrow" id="stripLeft" type="button" aria-label="Personagens anteriores">‹</button>
       <div class="character-strip" id="characterStrip"></div>
@@ -1405,6 +1477,7 @@
         { id:'beanie', name:'Bibi Beats', species:'cat', role:'bass', fur:'#fff9ec', dark:'#66505f', light:'#fffaf5', accent:'#c1b8e8', instrument:'🎸', signature:'🎀', tint:'#f2effb', color:'#b7afe1' },
         { id:'mimi', name:'Mimi Sol', species:'cat', role:'melody', fur:'#ffdf16', dark:'#18151b', light:'#fff6dc', accent:'#ff78bb', instrument:'🎤', signature:'💗', sings:true, tint:'#fff3a8', color:'#ff78bb' },
         { id:'curio', name:'Cinza Curioso', species:'visitor', role:'effect', fur:'#d8d8dc', dark:'#201e22', light:'#f7f7f7', accent:'#b7b7c1', instrument:'❔', signature:'✨', tint:'#eeeef2', color:'#a9a9b5' },
+        { id:'user-recording', name:'Meu Som', species:'cat', role:'sample', themeOnly:'recording', fur:'#a8dfe8', dark:'#475170', light:'#f5fdff', accent:'#dc8fb9', instrument:'🎤', signature:'🎙️', tint:'#eafaff', color:'#67b9c9' },
         { id:'alice-mouse', name:'Hammy Risonho', species:'mouse', role:'percussion', sprite:'mouse', themeOnly:'alice', instrument:'🪇', tint:'#fff0ea', color:'#e4cfc8' },
         { id:'alice-monkey', name:'Mico Tico', species:'monkey', role:'drums', sprite:'monkey', themeOnly:'alice', instrument:'🥁', tint:'#fff0e5', color:'#c87945' },
         { id:'alice-lion', name:'Leão Lelé', species:'lion', role:'bass', sprite:'lion', themeOnly:'alice', instrument:'🎸', tint:'#fff2d6', color:'#f19b54' },
@@ -1453,10 +1526,25 @@
       const karaokeHint = document.querySelector('#karaokeHint');
       const status = document.querySelector('#status');
       const statusText = document.querySelector('#statusText');
+      const recordingPanel = document.querySelector('#recordingPanel');
+      const recordingStatus = document.querySelector('#recordingStatus');
+      const recordToggle = document.querySelector('#recordToggle');
+      const recordPreview = document.querySelector('#recordPreview');
+      const recordClear = document.querySelector('#recordClear');
       const slots = Array.from({length:7}, () => null);
       let audioContext = null;
       let masterGain = null;
       let masterCompressor = null;
+      let recordedBuffer = null;
+      let mediaRecorder = null;
+      let recordingStream = null;
+      let recordingChunks = [];
+      let recordingLimitTimer = null;
+      let recordingBusy = false;
+      let recordingError = null;
+      let recordedAvailableAt = 0;
+      const recordedSources = new Set();
+      const recordingLimitMs = 6000;
       let volume = .72;
       let bpm = 108;
       let masterMuted = false;
@@ -1494,7 +1582,7 @@
 
       const roleNames = {
         drums:'Batida', percussion:'Percussão', bass:'Baixo',
-        chord:'Acordes', melody:'Melodia', effect:'Efeitos'
+        chord:'Acordes', melody:'Melodia', effect:'Efeitos', sample:'Áudio gravado'
       };
       const chordProgressions = {
         major:[[0,4,7],[7,11,14]],
@@ -1504,7 +1592,10 @@
 
       function activeCharacters() {
         const themeRoster = characters.filter(character => character.themeOnly === currentTheme.id);
-        return themeRoster.length ? themeRoster : characters.filter(character => !character.themeOnly);
+        const roster = themeRoster.length ? themeRoster : characters.filter(character => !character.themeOnly);
+        return recordedBuffer
+          ? [...roster, characters.find(character => character.id === 'user-recording')]
+          : roster;
       }
 
       function renderAliceLyrics(activeWord = -1, singing = false) {
@@ -2187,6 +2278,7 @@
 
       function removeCharacter(index) {
         const character = slots[index] && characters.find(item => item.id === slots[index].id);
+        if (character && character.role === 'sample') stopRecordedSources();
         if (character && character.sings) {
           stopAliceSinging();
           aliceBarsSinceLine = 0;
@@ -2230,6 +2322,156 @@
         if (!toast.classList.contains('show')) {
           toast.classList.add('show');
           setTimeout(() => toast.classList.remove('show'), 1800);
+        }
+      }
+
+      function stopRecordedSources() {
+        for (const source of recordedSources) source.stop();
+        recordedSources.clear();
+        if (audioContext) recordedAvailableAt = audioContext.currentTime;
+      }
+
+      function playRecordedAudio(time, preview = false) {
+        if (!recordedBuffer || !audioContext || !masterGain || recordingBusy || time < recordedAvailableAt) return false;
+        const source = audioContext.createBufferSource();
+        const gain = audioContext.createGain();
+        source.buffer = recordedBuffer;
+        gain.gain.value = .82;
+        source.connect(gain);
+        gain.connect(masterGain);
+        source.onended = () => {
+          recordedSources.delete(source);
+          if (preview && recordingStatus.textContent === 'Reproduzindo seu áudio...') {
+            recordingStatus.textContent = 'Áudio salvo nesta sessão. Clique em “Meu Som” na lista para colocá-lo na banda.';
+          }
+        };
+        recordedSources.add(source);
+        source.start(time);
+        recordedAvailableAt = time + recordedBuffer.duration;
+        return true;
+      }
+
+      function resetRecordingControls() {
+        recordingBusy = false;
+        recordingError = null;
+        mediaRecorder = null;
+        recordingChunks = [];
+        recordingPanel.classList.remove('is-recording');
+        recordToggle.disabled = false;
+        recordToggle.textContent = recordedBuffer ? '🎙️ Gravar novamente' : '🎙️ Gravar meu som';
+        recordPreview.disabled = !recordedBuffer;
+        recordClear.disabled = !recordedBuffer;
+      }
+
+      async function finishUserRecording(recorder) {
+        if (recordingLimitTimer !== null) {
+          clearTimeout(recordingLimitTimer);
+          recordingLimitTimer = null;
+        }
+        if (recordingStream) {
+          recordingStream.getTracks().forEach(track => track.stop());
+          recordingStream = null;
+        }
+        if (recordingError) {
+          recordingStatus.textContent = recordedBuffer
+            ? 'A gravação falhou; mantive o áudio anterior.'
+            : 'A gravação falhou. Verifique o microfone e tente novamente.';
+          resetRecordingControls();
+          return;
+        }
+
+        let decodedBuffer;
+        try {
+          const mimeType = recorder.mimeType || (recordingChunks[0] && recordingChunks[0].type) || '';
+          const blob = new Blob(recordingChunks, mimeType ? { type:mimeType } : undefined);
+          if (!blob.size) throw new Error('A gravação não produziu dados de áudio.');
+          decodedBuffer = await audioContext.decodeAudioData(await blob.arrayBuffer());
+        } catch (error) {
+          console.error('Falha ao processar o áudio gravado:', error);
+          recordingStatus.textContent = recordedBuffer
+            ? 'Não consegui usar essa gravação; mantive o áudio anterior.'
+            : 'Não foi possível processar o áudio. Tente gravar novamente.';
+          resetRecordingControls();
+          return;
+        }
+
+        stopRecordedSources();
+        recordedBuffer = decodedBuffer;
+        recordedAvailableAt = 0;
+        buildCharacterStrip();
+        strip.scrollTo({ left:strip.scrollWidth, behavior:'smooth' });
+        recordingStatus.textContent = 'Áudio salvo nesta sessão. Clique em “Meu Som” na lista para colocá-lo na banda.';
+        resetRecordingControls();
+      }
+
+      async function toggleUserRecording() {
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          recordToggle.disabled = true;
+          recordingStatus.textContent = 'Preparando seu áudio...';
+          mediaRecorder.stop();
+          return;
+        }
+        if (recordingBusy) return;
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function' || typeof window.MediaRecorder !== 'function') {
+          const error = new Error('Este navegador não oferece gravação de áudio pelo microfone.');
+          recordingStatus.textContent = error.message;
+          console.error('Gravação indisponível:', error);
+          return;
+        }
+
+        recordingBusy = true;
+        recordingError = null;
+        recordToggle.disabled = true;
+        recordToggle.textContent = 'Aguardando microfone...';
+        recordPreview.disabled = true;
+        recordClear.disabled = true;
+        recordingStatus.textContent = 'Solicitando acesso ao microfone...';
+        try {
+          ensureAudio();
+          stopRecordedSources();
+          recordingStream = await navigator.mediaDevices.getUserMedia({ audio:true });
+          const Recorder = window.MediaRecorder;
+          const mimeType = typeof Recorder.isTypeSupported === 'function'
+            ? ['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(type => Recorder.isTypeSupported(type))
+            : '';
+          mediaRecorder = mimeType
+            ? new Recorder(recordingStream, { mimeType })
+            : new Recorder(recordingStream);
+          recordingChunks = [];
+          const activeRecorder = mediaRecorder;
+          activeRecorder.addEventListener('dataavailable', event => {
+            if (event.data && event.data.size) recordingChunks.push(event.data);
+          });
+          activeRecorder.addEventListener('error', event => {
+            recordingError = event.error || new Error('O navegador encontrou um erro durante a gravação.');
+            recordingStatus.textContent = 'Erro durante a gravação; tentando recuperar o áudio anterior...';
+            console.error('Falha durante a gravação:', recordingError);
+            if (activeRecorder.state === 'recording') activeRecorder.stop();
+          }, { once:true });
+          activeRecorder.addEventListener('stop', () => finishUserRecording(activeRecorder), { once:true });
+          activeRecorder.start();
+          recordingPanel.classList.add('is-recording');
+          recordingStatus.textContent = 'Gravando... clique para parar. O limite é 6 segundos.';
+          recordToggle.disabled = false;
+          recordToggle.textContent = '⏹ Parar gravação';
+          recordingLimitTimer = window.setTimeout(() => {
+            if (mediaRecorder === activeRecorder && activeRecorder.state === 'recording') {
+              recordingStatus.textContent = 'Limite de 6 segundos atingido; preparando o áudio...';
+              recordToggle.disabled = true;
+              activeRecorder.stop();
+            }
+          }, recordingLimitMs);
+        } catch (error) {
+          if (recordingStream) {
+            recordingStream.getTracks().forEach(track => track.stop());
+            recordingStream = null;
+          }
+          const denied = error && (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError');
+          recordingStatus.textContent = denied
+            ? 'Permita o acesso ao microfone para gravar.'
+            : `Não foi possível iniciar a gravação: ${error.message}`;
+          console.error('Falha ao iniciar a gravação:', error);
+          resetRecordingControls();
         }
       }
 
@@ -2353,6 +2595,8 @@
               }
               shouldAnimate = true;
             }
+          } else if (character.role === 'sample') {
+            if (pattern === 0) shouldAnimate = playRecordedAudio(time);
           } else if (effectSteps.includes(pattern) && !character.sings) {
             const note = currentTheme.melody[(pattern + index) % currentTheme.melody.length];
             playVoice('effect', time, scale[note] * 2, .22);
@@ -2555,6 +2799,7 @@
 
       document.querySelector('#clearStage').addEventListener('click', () => {
         stopAliceSinging();
+        stopRecordedSources();
         aliceBarsSinceLine = 0;
         slots.fill(null);
         buildSlots();
@@ -2575,6 +2820,28 @@
       });
 
       document.querySelector('#randomize').addEventListener('click', randomizeBand);
+
+      recordToggle.addEventListener('click', toggleUserRecording);
+      recordPreview.addEventListener('click', () => {
+        if (!recordedBuffer || recordingBusy) return;
+        ensureAudio();
+        stopRecordedSources();
+        if (playRecordedAudio(audioContext.currentTime + .04, true)) {
+          recordingStatus.textContent = 'Reproduzindo seu áudio...';
+        }
+      });
+      recordClear.addEventListener('click', () => {
+        if (!recordedBuffer || recordingBusy) return;
+        stopRecordedSources();
+        recordedBuffer = null;
+        recordedAvailableAt = 0;
+        slots.forEach((data, index) => {
+          if (data && data.id === 'user-recording') removeCharacter(index);
+        });
+        buildCharacterStrip();
+        recordingStatus.textContent = 'Áudio apagado. Grave novamente quando quiser.';
+        resetRecordingControls();
+      });
 
       const volumeRange = document.querySelector('#volumeRange');
       const volumeOutput = document.querySelector('#volumeOutput');

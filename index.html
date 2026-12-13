@@ -515,6 +515,28 @@
       transform-origin: 50% 100%;
       z-index: 3;
     }
+    .head-group {
+      position:absolute;
+      inset:0;
+      transform-origin:50% 63%;
+    }
+    .alice-svg-head {
+      transform-box:view-box;
+      transform-origin:80px 148px;
+    }
+    .stage-character.head-nod .head-group,
+    .stage-character.head-nod .alice-svg-head {
+      animation:headNod var(--head-duration, 600ms) ease-in-out both;
+    }
+    @keyframes headNod {
+      0%,100% { transform:rotate(0deg) translateY(0); }
+      34% { transform:rotate(var(--head-tilt, 5deg)) translateY(1px); }
+      68% { transform:rotate(var(--head-rebound, -2deg)) translateY(-1px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stage-character.head-nod .head-group,
+      .stage-character.head-nod .alice-svg-head { animation:none; }
+    }
 
     body[data-theme="alice"] .slots,
     body[data-theme="cyber"] .slots,
@@ -1182,6 +1204,151 @@
       color:var(--muted);
       font-size:.68rem;
     }
+    .word-studio {
+      margin-top:10px;
+      padding:14px;
+      border:2px solid rgba(255,255,255,.92);
+      border-radius:22px;
+      background:rgba(255,255,255,.8);
+      box-shadow:var(--shadow);
+    }
+    .word-studio-header,
+    .phrase-footer {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .word-studio-header h2 {
+      margin:0;
+      font-size:.88rem;
+    }
+    .word-studio-header p,
+    .phrase-note {
+      margin:4px 0 0;
+      color:var(--muted);
+      font-size:.67rem;
+      line-height:1.35;
+    }
+    .phrase-word-count {
+      flex:0 0 auto;
+      padding:6px 9px;
+      border-radius:999px;
+      background:linear-gradient(135deg,#fff,var(--theme-accent));
+      font-size:.68rem;
+      font-weight:900;
+    }
+    .word-capture-grid {
+      display:grid;
+      grid-template-columns:110px minmax(0,1fr) auto;
+      align-items:center;
+      gap:8px;
+      margin-top:12px;
+    }
+    .word-capture-grid label,
+    .phrase-toolbar label {
+      font-size:.7rem;
+      font-weight:900;
+    }
+    .word-capture-grid input {
+      width:100%;
+      min-width:0;
+      min-height:38px;
+      padding:7px 10px;
+      border:1px solid rgba(95,76,120,.2);
+      border-radius:11px;
+      background:#fff;
+      color:var(--ink);
+    }
+    .phrase-status {
+      min-height:1em;
+      margin:7px 0;
+      color:var(--muted);
+      font-size:.66rem;
+    }
+    .phrase-toolbar {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:7px;
+    }
+    .phrase-toolbar select {
+      min-height:32px;
+      padding:4px 8px;
+      border:1px solid rgba(95,76,120,.2);
+      border-radius:10px;
+      background:#fff;
+      color:var(--ink);
+      font-size:.68rem;
+      font-weight:800;
+    }
+    .phrase-toolbar span {
+      color:var(--muted);
+      font-size:.64rem;
+    }
+    .phrase-word-list {
+      display:flex;
+      flex-wrap:wrap;
+      gap:7px;
+      min-height:48px;
+      margin-top:10px;
+      padding:7px;
+      border:1px dashed rgba(123,107,155,.25);
+      border-radius:14px;
+      background:rgba(248,245,251,.72);
+    }
+    .phrase-word {
+      display:flex;
+      flex-wrap:wrap;
+      align-items:center;
+      gap:4px;
+      max-width:100%;
+      padding:5px;
+      border:1px solid rgba(120,98,145,.16);
+      border-radius:13px;
+      background:#fff;
+      box-shadow:0 3px 8px rgba(91,75,111,.06);
+    }
+    .phrase-word-label {
+      display:grid;
+      min-width:44px;
+      padding:0 3px;
+      text-align:center;
+    }
+    .phrase-word-label strong {
+      max-width:120px;
+      overflow:hidden;
+      font-size:.7rem;
+      text-overflow:ellipsis;
+      white-space:nowrap;
+    }
+    .phrase-word-label small {
+      color:var(--muted);
+      font-size:.56rem;
+    }
+    .phrase-word-action {
+      min-width:28px;
+      min-height:28px;
+      padding:3px 5px;
+      border:1px solid rgba(95,76,120,.14);
+      border-radius:8px;
+      background:#f8f5fb;
+      color:var(--ink);
+      font-size:.63rem;
+      font-weight:900;
+    }
+    .phrase-word-action[data-action="intonation"] { max-width:66px; }
+    .phrase-word-action:disabled { cursor:not-allowed; opacity:.38; }
+    .phrase-empty {
+      align-self:center;
+      margin:0;
+      color:var(--muted);
+      font-size:.68rem;
+    }
+    .phrase-footer { margin-top:9px; }
+    .phrase-actions { display:flex; flex:0 0 auto; gap:6px; }
+    .phrase-note { margin:0; text-align:right; }
+    .phrase-actions button:disabled { cursor:not-allowed; opacity:.45; }
     @keyframes comboReveal {
       from { opacity:0; transform:scale(.88); }
       to { opacity:1; transform:scale(1); }
@@ -1506,6 +1673,11 @@
       .range-card { min-height:52px; }
       .experience-panel { grid-template-columns:1fr; gap:7px; }
       .experience-card { padding:10px 12px; }
+      .word-studio { padding:10px; border-radius:17px; }
+      .word-capture-grid { grid-template-columns:minmax(0,1fr) auto; }
+      .word-capture-grid label { grid-column:1 / -1; }
+      .phrase-footer { align-items:stretch; flex-direction:column; }
+      .phrase-note { text-align:left; }
       .recording-panel { align-items:stretch; flex-direction:column; gap:8px; }
       .recording-actions { display:grid; width:100%; grid-template-columns:repeat(2,minmax(0,1fr)); }
       .recording-button { padding-right:6px; padding-left:6px; font-size:.68rem; white-space:normal; }
@@ -1619,6 +1791,42 @@
       </div>
     </section>
 
+    <section class="word-studio" aria-labelledby="wordStudioHeading">
+      <div class="word-studio-header">
+        <div>
+          <h2 id="wordStudioHeading">🎙️ Grave sua música, palavra por palavra</h2>
+          <p>Digite uma palavra, grave sua voz e monte um refrão no ritmo da banda.</p>
+        </div>
+        <span class="phrase-word-count" id="phraseWordCount">0/12 palavras</span>
+      </div>
+      <div class="word-capture-grid">
+        <label for="phraseWordInput">Palavra para gravar</label>
+        <input id="phraseWordInput" type="text" maxlength="32" autocomplete="off" placeholder="Ex.: sonho">
+        <button class="recording-button primary" id="phraseWordRecord" type="button">🎙️ Gravar palavra</button>
+      </div>
+      <p class="phrase-status" id="phraseStatus" role="status">Nada é enviado: as gravações ficam apenas nesta sessão do navegador. Meu Refrão aparece na lista após a primeira palavra.</p>
+      <div class="phrase-toolbar">
+        <label for="phraseEffect">Estilo da voz</label>
+        <select id="phraseEffect">
+          <option value="natural">Natural</option>
+          <option value="robot">Robô</option>
+          <option value="echo">Eco</option>
+          <option value="chiptune">Sintetizador 8-bit</option>
+        </select>
+        <span>Altere a entonação de cada palavra nos controles abaixo.</span>
+      </div>
+      <div class="phrase-word-list" id="phraseWordList" aria-live="polite" aria-relevant="additions removals text">
+        <span class="phrase-empty">Nenhuma palavra gravada ainda.</span>
+      </div>
+      <div class="phrase-footer">
+        <div class="phrase-actions">
+          <button class="recording-button" id="phrasePreview" type="button" disabled>▶ Ouvir frase</button>
+          <button class="recording-button" id="phraseClear" type="button" disabled>Apagar frase</button>
+        </div>
+        <p class="phrase-note">A frase pode ser ouvida aqui ou adicionada à banda como Meu Refrão.</p>
+      </div>
+    </section>
+
     <section class="selection-panel" aria-label="Seleção de personagens">
       <button class="strip-arrow" id="stripLeft" type="button" aria-label="Personagens anteriores">‹</button>
       <div class="character-strip" id="characterStrip"></div>
@@ -1662,6 +1870,7 @@
         { id:'mimi', name:'Mimi Sol', species:'cat', role:'melody', fur:'#ffdf16', dark:'#18151b', light:'#fff6dc', accent:'#ff78bb', instrument:'🎤', signature:'💗', sings:true, tint:'#fff3a8', color:'#ff78bb' },
         { id:'curio', name:'Cinza Curioso', species:'visitor', role:'effect', fur:'#d8d8dc', dark:'#201e22', light:'#f7f7f7', accent:'#b7b7c1', instrument:'❔', signature:'✨', tint:'#eeeef2', color:'#a9a9b5' },
         { id:'user-recording', name:'Meu Som', species:'cat', role:'sample', themeOnly:'recording', fur:'#a8dfe8', dark:'#475170', light:'#f5fdff', accent:'#dc8fb9', instrument:'🎤', signature:'🎙️', tint:'#eafaff', color:'#67b9c9' },
+        { id:'user-phrase', name:'Meu Refrão', species:'cat', role:'sample', themeOnly:'recording', fur:'#e4cef2', dark:'#67527f', light:'#fffaff', accent:'#cfabe8', instrument:'🎶', signature:'🎼', tint:'#f7efff', color:'#bda2df' },
         { id:'alice-mouse', name:'Hammy Risonho', species:'mouse', role:'percussion', sprite:'mouse', themeOnly:'alice', instrument:'🪇', tint:'#fff0ea', color:'#e4cfc8' },
         { id:'alice-monkey', name:'Mico Tico', species:'monkey', role:'drums', sprite:'monkey', themeOnly:'alice', instrument:'🥁', tint:'#fff0e5', color:'#c87945' },
         { id:'alice-lion', name:'Leão Lelé', species:'lion', role:'bass', sprite:'lion', themeOnly:'alice', instrument:'🎸', tint:'#fff2d6', color:'#f19b54' },
@@ -1733,6 +1942,14 @@
       const recordToggle = document.querySelector('#recordToggle');
       const recordPreview = document.querySelector('#recordPreview');
       const recordClear = document.querySelector('#recordClear');
+      const phraseWordInput = document.querySelector('#phraseWordInput');
+      const phraseWordRecord = document.querySelector('#phraseWordRecord');
+      const phraseWordCount = document.querySelector('#phraseWordCount');
+      const phraseStatus = document.querySelector('#phraseStatus');
+      const phraseEffect = document.querySelector('#phraseEffect');
+      const phraseWordList = document.querySelector('#phraseWordList');
+      const phrasePreview = document.querySelector('#phrasePreview');
+      const phraseClear = document.querySelector('#phraseClear');
       const slots = Array.from({length:7}, () => null);
       let audioContext = null;
       let masterGain = null;
@@ -1746,7 +1963,21 @@
       let recordingError = null;
       let recordedAvailableAt = 0;
       const recordedSources = new Set();
+      const phraseWords = [];
+      const phraseSources = new Set();
+      let phraseAvailableAt = 0;
+      let phrasePlaybackTimer = null;
+      let wordMediaRecorder = null;
+      let wordRecordingStream = null;
+      let wordRecordingChunks = [];
+      let wordRecordingTimer = null;
+      let wordRecordingBusy = false;
+      let wordRecordingError = null;
       const recordingLimitMs = 6000;
+      const wordRecordingLimitMs = 3000;
+      const phraseWordLimit = 12;
+      const wordPitchOptions = [0,3,-3];
+      const wordPitchNames = ['Normal','Aguda','Grave'];
       let volume = .72;
       let bpm = 108;
       let masterMuted = false;
@@ -1844,9 +2075,109 @@
       function activeCharacters() {
         const themeRoster = characters.filter(character => character.themeOnly === currentTheme.id);
         const roster = themeRoster.length ? themeRoster : characters.filter(character => !character.themeOnly);
-        return recordedBuffer
-          ? [...roster, characters.find(character => character.id === 'user-recording')]
-          : roster;
+        const recordings = [];
+        if (recordedBuffer) recordings.push(characters.find(character => character.id === 'user-recording'));
+        if (phraseWords.length) recordings.push(characters.find(character => character.id === 'user-phrase'));
+        return [...roster, ...recordings];
+      }
+
+      function updatePhraseControls() {
+        const recording = recordingBusy || wordRecordingBusy;
+        const canStopWord = wordMediaRecorder && wordMediaRecorder.state === 'recording';
+        phraseWordInput.disabled = recording;
+        phraseWordRecord.disabled = recordingBusy || (wordRecordingBusy && !canStopWord) || phraseWords.length >= phraseWordLimit;
+        phrasePreview.disabled = !phraseWords.length || recording;
+        phraseClear.disabled = !phraseWords.length || recording;
+      }
+
+      function renderPhraseWords() {
+        phraseWordCount.textContent = `${phraseWords.length}/${phraseWordLimit} palavras`;
+        phraseWordList.textContent = '';
+        if (!phraseWords.length) {
+          const empty = document.createElement('span');
+          empty.className = 'phrase-empty';
+          empty.textContent = 'Nenhuma palavra gravada ainda.';
+          phraseWordList.append(empty);
+        }
+        phraseWords.forEach((word, index) => {
+          const tile = document.createElement('div');
+          tile.className = 'phrase-word';
+          tile.dataset.index = String(index);
+          const label = document.createElement('span');
+          label.className = 'phrase-word-label';
+          const text = document.createElement('strong');
+          text.textContent = word.text;
+          const pitch = document.createElement('small');
+          pitch.textContent = wordPitchNames[wordPitchOptions.indexOf(word.pitch)] || 'Normal';
+          label.append(text, pitch);
+          tile.append(label);
+
+          const actions = [
+            { action:'preview', text:'▶', label:`Ouvir ${word.text}` },
+            { action:'intonation', text:`${pitch.textContent} ↻`, label:`Entonação ${pitch.textContent} para ${word.text}; alterar` },
+            { action:'up', text:'↑', label:`Mover ${word.text} para antes`, disabled:index === 0 },
+            { action:'down', text:'↓', label:`Mover ${word.text} para depois`, disabled:index === phraseWords.length - 1 },
+            { action:'remove', text:'×', label:`Apagar ${word.text}` }
+          ];
+          actions.forEach(action => {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'phrase-word-action';
+            button.dataset.action = action.action;
+            button.textContent = action.text;
+            button.setAttribute('aria-label', action.label);
+            button.disabled = Boolean(action.disabled);
+            tile.append(button);
+          });
+          phraseWordList.append(tile);
+        });
+        updatePhraseControls();
+      }
+
+      function handlePhraseWordAction(event) {
+        const button = event.target.closest('button[data-action]');
+        if (!button) return;
+        const tile = button.closest('.phrase-word');
+        if (!tile) return;
+        const index = Number(tile.dataset.index);
+        const word = phraseWords[index];
+        if (!word) return;
+        stopPhrasePlayback();
+        if (button.dataset.action === 'preview') {
+          ensureAudio();
+          const startTime = getPhraseStartTime();
+          const duration = schedulePhraseWord(word, startTime, phraseEffect.value);
+          phraseAvailableAt = startTime + duration;
+          phraseStatus.textContent = `Ouvindo “${word.text}” com entonação ${wordPitchNames[wordPitchOptions.indexOf(word.pitch)].toLowerCase()}.`;
+          phrasePlaybackTimer = window.setTimeout(() => {
+            phraseStatus.textContent = 'Palavra pronta. Continue montando sua frase.';
+            phrasePlaybackTimer = null;
+          }, duration * 1000 + 120);
+          return;
+        }
+        if (button.dataset.action === 'intonation') {
+          const pitchIndex = wordPitchOptions.indexOf(word.pitch);
+          word.pitch = wordPitchOptions[(pitchIndex + 1 + wordPitchOptions.length) % wordPitchOptions.length];
+          phraseStatus.textContent = `Entonação de “${word.text}”: ${wordPitchNames[wordPitchOptions.indexOf(word.pitch)].toLowerCase()}.`;
+        } else if (button.dataset.action === 'up' && index > 0) {
+          [phraseWords[index - 1], phraseWords[index]] = [phraseWords[index], phraseWords[index - 1]];
+        } else if (button.dataset.action === 'down' && index < phraseWords.length - 1) {
+          [phraseWords[index + 1], phraseWords[index]] = [phraseWords[index], phraseWords[index + 1]];
+        } else if (button.dataset.action === 'remove') {
+          phraseWords.splice(index, 1);
+          phraseStatus.textContent = `Palavra “${word.text}” removida.`;
+        } else {
+          return;
+        }
+        if (!phraseWords.length) {
+          slots.forEach((data, slotIndex) => {
+            if (data && data.id === 'user-phrase') removeCharacter(slotIndex);
+          });
+        }
+        renderPhraseWords();
+        buildCharacterStrip();
+        updateAllCharacterCards();
+        updateBandExperience();
       }
 
       function renderDiscoveredCombos() {
@@ -2152,22 +2483,24 @@
             <path d="${body}" fill="#f276ca"/>
             <path d="${leftBody}" fill="#8b59b4"/>
             <path d="${body}" fill="none" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/>
-            <path d="${head}" fill="#f276ca"/>
-            <path d="${leftHead}" fill="#8b59b4"/>
-            <path d="${head}" fill="none" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/>
-            <path d="M80 32 L80 152 M80 151 L80 242" fill="none" stroke="${outline}" stroke-width="5"/>
-            <path d="M119 49 C116 37 129 35 134 43 C142 35 153 43 148 52 L132 65Z" fill="#8650b4" stroke="${outline}" stroke-width="5" stroke-linejoin="round"/>
-            <ellipse cx="51" cy="94" rx="18" ry="20" fill="#fffdf8" stroke="${outline}" stroke-width="5"/>
-            <ellipse cx="52" cy="98" rx="9" ry="12" fill="${outline}"/>
-            <ellipse class="alice-lid" cx="51" cy="94" rx="19" ry="22" fill="#8b59b4"/>
-            <path class="alice-lid-line" d="M34 94 Q51 106 68 94" fill="none" stroke="${outline}" stroke-width="3.5"/>
-            <ellipse cx="108" cy="93" rx="18" ry="20" fill="#fffdf8" stroke="${outline}" stroke-width="5"/>
-            <ellipse cx="109" cy="97" rx="10" ry="13" fill="#332544"/>
-            <ellipse class="alice-lid" cx="108" cy="93" rx="19" ry="22" fill="#f276ca"/>
-            <path class="alice-lid-line" d="M91 93 Q108 105 125 93" fill="none" stroke="${outline}" stroke-width="3.5"/>
-            <path class="alice-mouth-closed" d="M80 117 Q88 125 95 117" fill="none" stroke="${outline}" stroke-width="4"/>
-            <g class="alice-mouth-open"><ellipse cx="88" cy="122" rx="7" ry="6" fill="#201725"/><path d="M83 125 Q88 122 93 125 Q89 130 84 128Z" fill="#ff75ae"/></g>
-            <ellipse cx="37" cy="119" rx="8" ry="6" fill="#f69ad7"/>
+            <g class="alice-svg-head">
+              <path d="${head}" fill="#f276ca"/>
+              <path d="${leftHead}" fill="#8b59b4"/>
+              <path d="${head}" fill="none" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M80 32 L80 152 M80 151 L80 242" fill="none" stroke="${outline}" stroke-width="5"/>
+              <path d="M119 49 C116 37 129 35 134 43 C142 35 153 43 148 52 L132 65Z" fill="#8650b4" stroke="${outline}" stroke-width="5" stroke-linejoin="round"/>
+              <ellipse cx="51" cy="94" rx="18" ry="20" fill="#fffdf8" stroke="${outline}" stroke-width="5"/>
+              <ellipse cx="52" cy="98" rx="9" ry="12" fill="${outline}"/>
+              <ellipse class="alice-lid" cx="51" cy="94" rx="19" ry="22" fill="#8b59b4"/>
+              <path class="alice-lid-line" d="M34 94 Q51 106 68 94" fill="none" stroke="${outline}" stroke-width="3.5"/>
+              <ellipse cx="108" cy="93" rx="18" ry="20" fill="#fffdf8" stroke="${outline}" stroke-width="5"/>
+              <ellipse cx="109" cy="97" rx="10" ry="13" fill="#332544"/>
+              <ellipse class="alice-lid" cx="108" cy="93" rx="19" ry="22" fill="#f276ca"/>
+              <path class="alice-lid-line" d="M91 93 Q108 105 125 93" fill="none" stroke="${outline}" stroke-width="3.5"/>
+              <path class="alice-mouth-closed" d="M80 117 Q88 125 95 117" fill="none" stroke="${outline}" stroke-width="4"/>
+              <g class="alice-mouth-open"><ellipse cx="88" cy="122" rx="7" ry="6" fill="#201725"/><path d="M83 125 Q88 122 93 125 Q89 130 84 128Z" fill="#ff75ae"/></g>
+              <ellipse cx="37" cy="119" rx="8" ry="6" fill="#f69ad7"/>
+            </g>
             ${hands}
           </svg>`;
         }
@@ -2195,6 +2528,7 @@
         let pawPads = true;
         let bodyDetails = '';
         let accessory = '';
+        let headAccessory = '';
 
         switch (sprite) {
           case 'cyberCat':
@@ -2203,7 +2537,7 @@
             forehead = `<path d="M67 52 L74 45 L80 52 L87 45 L94 52" fill="none" stroke="${palette.inner}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="80" cy="50" r="3" fill="${palette.inner}"/>`;
             nose = `<path d="M74 113 Q80 108 86 113 L80 119Z" fill="${palette.inner}" stroke="${outline}" stroke-width="2"/>`;
             details = `<path d="M39 116 L25 111 M39 122 L23 122 M121 116 L135 111 M121 122 L137 122" fill="none" stroke="${palette.inner}" stroke-width="3" stroke-linecap="round"/>`;
-            accessory = `<g><path d="M30 80 Q24 66 34 58 M130 80 Q136 66 126 58" fill="none" stroke="${outline}" stroke-width="7" stroke-linecap="round"/><path d="M30 80 Q24 66 34 58 M130 80 Q136 66 126 58" fill="none" stroke="${palette.inner}" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="58" r="4" fill="${palette.inner}"/><circle cx="126" cy="58" r="4" fill="${palette.inner}"/></g>`;
+            headAccessory = `<g><path d="M30 80 Q24 66 34 58 M130 80 Q136 66 126 58" fill="none" stroke="${outline}" stroke-width="7" stroke-linecap="round"/><path d="M30 80 Q24 66 34 58 M130 80 Q136 66 126 58" fill="none" stroke="${palette.inner}" stroke-width="3" stroke-linecap="round"/><circle cx="34" cy="58" r="4" fill="${palette.inner}"/><circle cx="126" cy="58" r="4" fill="${palette.inner}"/></g>`;
             break;
           case 'cyberFox':
             ears = `<path d="M38 78 L27 19 Q54 28 70 60Z M122 78 L133 19 Q106 28 90 60Z" fill="${palette.fur}" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/><path d="M40 57 L34 31 L60 62Z M120 57 L126 31 L100 62Z" fill="${palette.inner}"/>`;
@@ -2212,7 +2546,7 @@
             forehead = `<path d="M66 54 L80 47 L94 54" fill="none" stroke="${palette.inner}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
             nose = `<path d="M74 114 Q80 108 86 114 L80 121Z" fill="${outline}"/>`;
             mouthPath = 'M80 121 Q74 128 68 123 M80 121 Q86 128 92 123';
-            accessory = `<path d="M65 39 Q80 27 95 39" fill="none" stroke="${outline}" stroke-width="6" stroke-linecap="round"/><path d="M66 39 Q80 30 94 39" fill="none" stroke="${palette.inner}" stroke-width="3" stroke-linecap="round"/>`;
+            headAccessory = `<path d="M65 39 Q80 27 95 39" fill="none" stroke="${outline}" stroke-width="6" stroke-linecap="round"/><path d="M66 39 Q80 30 94 39" fill="none" stroke="${palette.inner}" stroke-width="3" stroke-linecap="round"/>`;
             break;
           case 'cyberBunny':
             ears = `<path d="M51 69 Q39 47 45 12 Q48 4 56 13 Q70 38 68 68Z M109 69 Q121 47 115 12 Q112 4 104 13 Q90 38 92 68Z" fill="${palette.fur}" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/><path d="M54 53 Q46 35 50 19 Q62 39 62 57Z M106 53 Q114 35 110 19 Q98 39 98 57Z" fill="${palette.inner}"/>`;
@@ -2461,22 +2795,70 @@
           ${body}
           ${bodyDetails}
           ${collar}
-          ${ears}
-          ${mane}
-          <path d="${headPath}" fill="${headFill}" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/>
-          ${facePatch}
-          ${forehead}
-          ${eyes}
-          ${cheeks}
-          ${nose}
-          ${details}
-          ${mouth}
+          <g class="alice-svg-head">
+            ${ears}
+            ${mane}
+            <path d="${headPath}" fill="${headFill}" stroke="${outline}" stroke-width="7" stroke-linejoin="round"/>
+            ${facePatch}
+            ${forehead}
+            ${eyes}
+            ${cheeks}
+            ${nose}
+            ${details}
+            ${mouth}
+            ${headAccessory}
+          </g>
           ${hands}
           ${accessory}
         </svg>`;
       }
 
+      function usesPhraseVectorStyle(character) {
+        return character.id === 'user-phrase' && ['alice','cyber','beat'].includes(currentTheme.id);
+      }
+
+      function phraseSingerMarkup(mini = false) {
+        const palettes = {
+          alice:{ fur:'#f3bfd8', face:'#fff5ec', accent:'#759ce0', inner:'#db78ad' },
+          cyber:{ fur:'#7755b8', face:'#d6faff', accent:'#30304c', inner:'#50e6e9' },
+          beat:{ fur:'#f18b59', face:'#fff0d6', accent:'#4dcdb8', inner:'#ffe071' }
+        };
+        const palette = palettes[currentTheme.id];
+        const headDecoration = currentTheme.id === 'cyber'
+          ? `<path d="M34 88 Q37 40 80 38 Q123 40 126 88" fill="none" stroke="#18162d" stroke-width="10" stroke-linecap="round"/><path d="M35 86 Q39 42 80 41 Q121 42 125 86" fill="none" stroke="${palette.inner}" stroke-width="4" stroke-linecap="round"/><rect x="28" y="81" width="15" height="28" rx="7" fill="${palette.inner}" stroke="#11100f" stroke-width="4"/><rect x="117" y="81" width="15" height="28" rx="7" fill="${palette.inner}" stroke="#11100f" stroke-width="4"/>`
+          : currentTheme.id === 'beat'
+            ? `<path d="M80 34 L85 45 L97 47 L88 55 L90 67 L80 61 L70 67 L72 55 L63 47 L75 45Z" fill="${palette.inner}" stroke="#11100f" stroke-width="4" stroke-linejoin="round"/>`
+            : `<path d="M64 49 Q80 35 96 49" fill="none" stroke="${palette.accent}" stroke-width="8" stroke-linecap="round"/><circle cx="80" cy="40" r="7" fill="${palette.inner}" stroke="#11100f" stroke-width="3"/>`;
+        return `<svg class="alice-vector${mini ? ' mini-vector' : ''}" viewBox="0 0 160 260" aria-hidden="true" focusable="false">
+          <path d="M121 211 Q151 211 147 182 Q144 168 132 173" fill="none" stroke="#11100f" stroke-width="10" stroke-linecap="round"/>
+          <path d="M121 211 Q151 211 147 182 Q144 168 132 173" fill="none" stroke="${palette.inner}" stroke-width="5" stroke-linecap="round"/>
+          <path d="M43 147 Q80 137 117 147 L137 214 Q140 241 115 247 Q91 251 80 224 Q68 251 44 247 Q20 241 23 214Z" fill="${palette.accent}" stroke="#11100f" stroke-width="7" stroke-linejoin="round"/>
+          <path d="M52 179 Q80 191 108 179 L101 218 Q80 229 59 218Z" fill="${palette.face}" stroke="#11100f" stroke-width="4" stroke-linejoin="round"/>
+          <g class="alice-svg-head">
+            <path d="M41 83 L31 33 Q53 38 68 67 M119 83 L129 33 Q107 38 92 67Z" fill="${palette.fur}" stroke="#11100f" stroke-width="7" stroke-linejoin="round"/>
+            <path d="M43 62 L38 43 L59 68 M117 62 L122 43 L101 68Z" fill="${palette.inner}"/>
+            <path d="M31 88 C28 57 50 38 80 37 C111 36 133 57 129 88 C139 111 126 139 105 149 C87 158 66 158 48 148 C28 137 19 112 31 88Z" fill="${palette.fur}" stroke="#11100f" stroke-width="7" stroke-linejoin="round"/>
+            ${headDecoration}
+            <ellipse cx="57" cy="96" rx="17" ry="20" fill="#fffdf8" stroke="#11100f" stroke-width="4"/>
+            <ellipse cx="103" cy="96" rx="17" ry="20" fill="#fffdf8" stroke="#11100f" stroke-width="4"/>
+            <ellipse cx="58" cy="99" rx="8" ry="12" fill="#171313"/>
+            <ellipse cx="104" cy="99" rx="8" ry="12" fill="#171313"/>
+            <ellipse class="alice-lid" cx="57" cy="96" rx="18" ry="21" fill="${palette.fur}"/>
+            <ellipse class="alice-lid" cx="103" cy="96" rx="18" ry="21" fill="${palette.fur}"/>
+            <ellipse cx="80" cy="121" rx="27" ry="19" fill="${palette.face}"/>
+            <path d="M75 116 Q80 111 85 116 L80 122Z" fill="${palette.inner}" stroke="#11100f" stroke-width="2"/>
+            <path class="alice-mouth-closed" d="M80 124 Q86 132 93 124" fill="none" stroke="#11100f" stroke-width="4" stroke-linecap="round"/>
+            <g class="alice-mouth-open"><ellipse cx="84" cy="128" rx="8" ry="8" fill="#171313"/><path d="M79 132 Q84 129 89 132 Q85 138 80 135Z" fill="#ff75ae"/></g>
+            <ellipse cx="39" cy="122" rx="9" ry="6" fill="${palette.inner}" opacity=".72"/>
+            <ellipse cx="121" cy="122" rx="9" ry="6" fill="${palette.inner}" opacity=".72"/>
+          </g>
+          <g class="alice-svg-arm left"><path d="M5 183 Q9 169 19 174 Q31 177 30 190 Q28 202 17 202 Q4 199 5 183Z" fill="${palette.fur}" stroke="#11100f" stroke-width="6"/></g>
+          <g class="alice-svg-arm right"><path d="M130 183 Q134 169 144 174 Q156 177 155 190 Q153 202 142 202 Q129 199 130 183Z" fill="${palette.fur}" stroke="#11100f" stroke-width="6"/></g>
+        </svg>`;
+      }
+
       function artMarkup(character) {
+        if (usesPhraseVectorStyle(character)) return phraseSingerMarkup();
         if (character.sprite) return aliceCharacterMarkup(character);
         const headphones = ['whitecat','tricolor','hamster','cherry','puppy','bunny','hamster'].includes(character.id)
           ? '<span class="headphones"></span>' : '';
@@ -2485,13 +2867,15 @@
           : '';
         return `
           <span class="tail"></span>
-          <span class="theme-accessory">${currentTheme.accessory}</span>
-          ${headphones}
-          <span class="ears"><span class="ear left"></span><span class="ear right"></span></span>
-          <span class="head">
-            <span class="face-light"></span>
-            <span class="eye left"><span class="eye-lid"></span></span><span class="eye right"><span class="eye-lid"></span></span>
-            <span class="muzzle"><span class="nose"></span><span class="mouth"></span></span>
+          <span class="head-group">
+            <span class="theme-accessory">${currentTheme.accessory}</span>
+            ${headphones}
+            <span class="ears"><span class="ear left"></span><span class="ear right"></span></span>
+            <span class="head">
+              <span class="face-light"></span>
+              <span class="eye left"><span class="eye-lid"></span></span><span class="eye right"><span class="eye-lid"></span></span>
+              <span class="muzzle"><span class="nose"></span><span class="mouth"></span></span>
+            </span>
           </span>
           <span class="arm left"></span><span class="arm right"></span>
           <span class="body"><span class="belly"></span></span>
@@ -2548,7 +2932,9 @@
           card.setAttribute('aria-label', isPlaced ? `Remover ${character.name} do palco` : `Adicionar ${character.name}, ${roleName}`);
           const miniArt = character.sprite
             ? `<span class="mini-art mini-sprite">${aliceCharacterMarkup(character, true)}</span>`
-            : '<span class="mini-art"><span class="mini-eyes"></span></span>';
+            : usesPhraseVectorStyle(character)
+              ? `<span class="mini-art mini-sprite">${phraseSingerMarkup(true)}</span>`
+              : '<span class="mini-art"><span class="mini-eyes"></span></span>';
           card.innerHTML = `${miniArt}<span class="character-name">${character.name}</span><span class="character-role">${roleName}</span>`;
 
           card.addEventListener('click', () => {
@@ -2622,11 +3008,12 @@
           return;
         }
         const character = characters.find(item => item.id === data.id);
+        const spriteArt = Boolean(character.sprite) || usesPhraseVectorStyle(character);
         const stage = document.createElement('div');
-        stage.className = `stage-character species-${character.species} character-${character.id}${data.muted ? ' muted' : ''}`;
+        stage.className = `stage-character species-${character.species} character-${character.id}${spriteArt ? ' has-sprite' : ''}${data.muted ? ' muted' : ''}`;
         stage.dataset.id = data.id;
         stage.dataset.index = index;
-        if (!character.sprite) {
+        if (!spriteArt) {
           stage.style.setProperty('--fur', character.fur);
           stage.style.setProperty('--dark', character.dark);
           stage.style.setProperty('--light', character.light);
@@ -2635,7 +3022,7 @@
         stage.title = data.muted ? `Clique para ativar ${character.name}` : `Clique para silenciar ${character.name}`;
         stage.innerHTML = `
           <span class="beat-ring"></span>
-          <span class="character-art${character.sprite ? ' has-sprite' : ''}">${artMarkup(character)}</span>
+          <span class="character-art${spriteArt ? ' has-sprite' : ''}">${artMarkup(character)}</span>
           <span class="mute-icon">🔇</span>
           <button class="remove-character" type="button" aria-label="Remover ${character.name}">×</button>`;
         stage.addEventListener('click', event => {
@@ -2655,11 +3042,13 @@
           updateBandExperience();
         });
         slot.append(stage);
+        scheduleHeadNod(stage);
       }
 
       function removeCharacter(index) {
         const character = slots[index] && characters.find(item => item.id === slots[index].id);
-        if (character && character.role === 'sample') stopRecordedSources();
+        if (character && character.id === 'user-recording') stopRecordedSources();
+        if (character && character.id === 'user-phrase') stopPhrasePlayback();
         if (character && character.sings) {
           stopAliceSinging();
           aliceBarsSinceLine = 0;
@@ -2707,6 +3096,144 @@
         }
       }
 
+      function createMediaRecorder(stream) {
+        const Recorder = window.MediaRecorder;
+        const mimeType = typeof Recorder.isTypeSupported === 'function'
+          ? ['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(type => Recorder.isTypeSupported(type))
+          : '';
+        return mimeType ? new Recorder(stream, { mimeType }) : new Recorder(stream);
+      }
+
+      async function decodeRecordedChunks(recorder, chunks) {
+        const mimeType = recorder.mimeType || (chunks[0] && chunks[0].type) || '';
+        const blob = new Blob(chunks, mimeType ? { type:mimeType } : undefined);
+        if (!blob.size) throw new Error('A gravação não produziu dados de áudio.');
+        return audioContext.decodeAudioData(await blob.arrayBuffer());
+      }
+
+      function getPhraseStartTime() {
+        const earliest = audioContext.currentTime + .08;
+        if (started && nextStepTime > earliest) return nextStepTime;
+        const sixteenth = (60 / bpm) / 4;
+        return Math.ceil(earliest / sixteenth) * sixteenth;
+      }
+
+      function stopPhrasePlayback() {
+        phraseSources.forEach(source => source.stop());
+        phraseSources.clear();
+        if (audioContext) phraseAvailableAt = audioContext.currentTime;
+        if (phrasePlaybackTimer !== null) {
+          clearTimeout(phrasePlaybackTimer);
+          phrasePlaybackTimer = null;
+        }
+      }
+
+      function schedulePhraseWord(word, time, effect) {
+        const source = audioContext.createBufferSource();
+        const sourceGain = audioContext.createGain();
+        const rate = Math.pow(2, word.pitch / 12);
+        const duration = word.buffer.duration / rate;
+        const cleanupNodes = [sourceGain];
+        let modulator = null;
+        source.buffer = word.buffer;
+        source.playbackRate.setValueAtTime(rate, time);
+        sourceGain.gain.setValueAtTime(.78, time);
+        source.connect(sourceGain);
+
+        if (effect === 'robot') {
+          const robotGain = audioContext.createGain();
+          const depth = audioContext.createGain();
+          modulator = audioContext.createOscillator();
+          robotGain.gain.value = .5;
+          depth.gain.value = .5;
+          modulator.type = 'square';
+          modulator.frequency.value = 38;
+          modulator.connect(depth);
+          depth.connect(robotGain.gain);
+          sourceGain.connect(robotGain);
+          robotGain.connect(masterGain);
+          cleanupNodes.push(depth, robotGain);
+          modulator.start(time);
+          modulator.stop(time + duration + .05);
+        } else if (effect === 'echo') {
+          const delay = audioContext.createDelay(1);
+          const echoGain = audioContext.createGain();
+          const delayTime = Math.min(.45, (60 / bpm) / 2);
+          delay.delayTime.setValueAtTime(delayTime, time);
+          echoGain.gain.setValueAtTime(.28, time);
+          sourceGain.connect(masterGain);
+          sourceGain.connect(delay);
+          delay.connect(echoGain);
+          echoGain.connect(masterGain);
+          source.onended = () => {
+            phraseSources.delete(source);
+            window.setTimeout(() => {
+              sourceGain.disconnect();
+              delay.disconnect();
+              echoGain.disconnect();
+            }, delayTime * 1000 + 100);
+          };
+        } else if (effect === 'chiptune') {
+          const shaper = audioContext.createWaveShaper();
+          const curve = new Float32Array(257);
+          for (let index = 0; index < curve.length; index++) {
+            const sample = (index / (curve.length - 1)) * 2 - 1;
+            curve[index] = Math.round(sample * 6) / 6;
+          }
+          shaper.curve = curve;
+          shaper.oversample = 'none';
+          sourceGain.connect(shaper);
+          shaper.connect(masterGain);
+          cleanupNodes.push(shaper);
+        } else {
+          sourceGain.connect(masterGain);
+        }
+
+        if (effect !== 'echo') {
+          source.onended = () => {
+            phraseSources.delete(source);
+            if (modulator) {
+              modulator.stop();
+              modulator.disconnect();
+            }
+            cleanupNodes.forEach(node => node.disconnect());
+          };
+        }
+        source.start(time);
+        phraseSources.add(source);
+        return duration;
+      }
+
+      function schedulePhraseWords(startTime) {
+        let time = startTime;
+        const quantum = (60 / bpm) / 2;
+        phraseWords.forEach(word => {
+          const duration = schedulePhraseWord(word, time, phraseEffect.value);
+          time += Math.max(quantum, Math.ceil(duration / quantum) * quantum);
+        });
+        return time;
+      }
+
+      function playUserPhrase(time) {
+        if (!phraseWords.length || recordingBusy || wordRecordingBusy || masterMuted || volume === 0 || time < phraseAvailableAt) return false;
+        phraseAvailableAt = schedulePhraseWords(time);
+        return true;
+      }
+
+      function previewPhrase() {
+        if (!phraseWords.length || recordingBusy || wordRecordingBusy) return;
+        ensureAudio();
+        stopPhrasePlayback();
+        const startTime = getPhraseStartTime();
+        const endTime = schedulePhraseWords(startTime);
+        phraseAvailableAt = endTime;
+        phraseStatus.textContent = `Tocando sua frase no andamento de ${bpm} BPM.`;
+        phrasePlaybackTimer = window.setTimeout(() => {
+          phraseStatus.textContent = 'Frase pronta. Adicione Meu Refrão à banda para cantar junto.';
+          phrasePlaybackTimer = null;
+        }, Math.max(100, (endTime - audioContext.currentTime) * 1000 + 120));
+      }
+
       function stopRecordedSources() {
         for (const source of recordedSources) source.stop();
         recordedSources.clear();
@@ -2714,7 +3241,7 @@
       }
 
       function playRecordedAudio(time, preview = false) {
-        if (!recordedBuffer || !audioContext || !masterGain || recordingBusy || time < recordedAvailableAt) return false;
+        if (!recordedBuffer || !audioContext || !masterGain || recordingBusy || wordRecordingBusy || time < recordedAvailableAt) return false;
         const source = audioContext.createBufferSource();
         const gain = audioContext.createGain();
         source.buffer = recordedBuffer;
@@ -2743,6 +3270,151 @@
         recordToggle.textContent = recordedBuffer ? '🎙️ Gravar novamente' : '🎙️ Gravar meu som';
         recordPreview.disabled = !recordedBuffer;
         recordClear.disabled = !recordedBuffer;
+        updatePhraseControls();
+      }
+
+      function resetPhraseRecordingControls() {
+        wordRecordingBusy = false;
+        wordRecordingError = null;
+        wordMediaRecorder = null;
+        wordRecordingChunks = [];
+        recordToggle.disabled = false;
+        recordPreview.disabled = !recordedBuffer;
+        recordClear.disabled = !recordedBuffer;
+        phraseWordRecord.textContent = '🎙️ Gravar palavra';
+        updatePhraseControls();
+      }
+
+      async function finishPhraseWordRecording(recorder, wordText) {
+        if (wordRecordingTimer !== null) {
+          clearTimeout(wordRecordingTimer);
+          wordRecordingTimer = null;
+        }
+        if (wordRecordingStream) {
+          wordRecordingStream.getTracks().forEach(track => track.stop());
+          wordRecordingStream = null;
+        }
+        if (wordRecordingError) {
+          phraseStatus.textContent = 'A gravação falhou. Tente gravar essa palavra novamente.';
+          console.error('Falha ao gravar palavra:', wordRecordingError);
+          resetPhraseRecordingControls();
+          return;
+        }
+
+        let decodedBuffer;
+        try {
+          decodedBuffer = await decodeRecordedChunks(recorder, wordRecordingChunks);
+        } catch (error) {
+          phraseStatus.textContent = 'Não foi possível processar essa palavra. Tente gravar novamente.';
+          console.error('Falha ao processar palavra gravada:', error);
+          resetPhraseRecordingControls();
+          return;
+        }
+        if (decodedBuffer.duration < .08) {
+          phraseStatus.textContent = 'A gravação ficou muito curta. Grave a palavra novamente.';
+          resetPhraseRecordingControls();
+          return;
+        }
+        if (phraseWords.length >= phraseWordLimit) {
+          phraseStatus.textContent = `O limite de ${phraseWordLimit} palavras foi atingido. Apague uma palavra para continuar.`;
+          resetPhraseRecordingControls();
+          return;
+        }
+
+        stopPhrasePlayback();
+        phraseWords.push({
+          id:`word-${Date.now()}-${phraseWords.length}`,
+          text:wordText,
+          buffer:decodedBuffer,
+          pitch:0
+        });
+        phraseWordInput.value = '';
+        phraseStatus.textContent = `“${wordText}” gravada. Você pode mudar a entonação ou a ordem.`;
+        renderPhraseWords();
+        buildCharacterStrip();
+        strip.scrollTo({ left:strip.scrollWidth, behavior:'smooth' });
+        updateAllCharacterCards();
+        updateBandExperience();
+        resetPhraseRecordingControls();
+      }
+
+      async function togglePhraseWordRecording() {
+        if (wordMediaRecorder && wordMediaRecorder.state === 'recording') {
+          phraseWordRecord.disabled = true;
+          phraseStatus.textContent = 'Preparando a palavra gravada...';
+          wordMediaRecorder.stop();
+          return;
+        }
+        if (wordRecordingBusy) return;
+        if (recordingBusy) {
+          phraseStatus.textContent = 'Termine primeiro a gravação de “Meu Som”.';
+          return;
+        }
+        const wordText = phraseWordInput.value.trim();
+        if (!wordText || /\s/.test(wordText)) {
+          phraseStatus.textContent = 'Digite uma palavra por vez antes de gravar.';
+          phraseWordInput.focus();
+          return;
+        }
+        if (phraseWords.length >= phraseWordLimit) {
+          phraseStatus.textContent = `O limite de ${phraseWordLimit} palavras foi atingido. Apague uma palavra para continuar.`;
+          return;
+        }
+        if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function' || typeof window.MediaRecorder !== 'function') {
+          const error = new Error('Este navegador não oferece gravação de áudio pelo microfone.');
+          phraseStatus.textContent = error.message;
+          console.error('Gravação de palavra indisponível:', error);
+          return;
+        }
+
+        wordRecordingBusy = true;
+        wordRecordingError = null;
+        updatePhraseControls();
+        recordToggle.disabled = true;
+        recordPreview.disabled = true;
+        recordClear.disabled = true;
+        phraseStatus.textContent = 'Solicitando acesso ao microfone...';
+        try {
+          ensureAudio();
+          stopPhrasePlayback();
+          stopRecordedSources();
+          wordRecordingStream = await navigator.mediaDevices.getUserMedia({ audio:true });
+          wordMediaRecorder = createMediaRecorder(wordRecordingStream);
+          wordRecordingChunks = [];
+          const activeRecorder = wordMediaRecorder;
+          activeRecorder.addEventListener('dataavailable', event => {
+            if (event.data && event.data.size) wordRecordingChunks.push(event.data);
+          });
+          activeRecorder.addEventListener('error', event => {
+            wordRecordingError = event.error || new Error('O navegador encontrou um erro durante a gravação.');
+            phraseStatus.textContent = 'Erro durante a gravação; tentando recuperar a palavra...';
+            console.error('Falha durante a gravação da palavra:', wordRecordingError);
+            if (activeRecorder.state === 'recording') activeRecorder.stop();
+          }, { once:true });
+          activeRecorder.addEventListener('stop', () => finishPhraseWordRecording(activeRecorder, wordText), { once:true });
+          activeRecorder.start();
+          phraseWordRecord.textContent = '⏹ Parar palavra';
+          phraseStatus.textContent = `Gravando “${wordText}”... clique para parar. O limite é 3 segundos.`;
+          updatePhraseControls();
+          wordRecordingTimer = window.setTimeout(() => {
+            if (wordMediaRecorder === activeRecorder && activeRecorder.state === 'recording') {
+              phraseStatus.textContent = 'Limite de 3 segundos atingido; preparando a palavra...';
+              phraseWordRecord.disabled = true;
+              activeRecorder.stop();
+            }
+          }, wordRecordingLimitMs);
+        } catch (error) {
+          if (wordRecordingStream) {
+            wordRecordingStream.getTracks().forEach(track => track.stop());
+            wordRecordingStream = null;
+          }
+          const denied = error && (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError');
+          phraseStatus.textContent = denied
+            ? 'Permita o acesso ao microfone para gravar a palavra.'
+            : `Não foi possível iniciar a gravação: ${error.message}`;
+          console.error('Falha ao iniciar a gravação da palavra:', error);
+          resetPhraseRecordingControls();
+        }
       }
 
       async function finishUserRecording(recorder) {
@@ -2764,10 +3436,7 @@
 
         let decodedBuffer;
         try {
-          const mimeType = recorder.mimeType || (recordingChunks[0] && recordingChunks[0].type) || '';
-          const blob = new Blob(recordingChunks, mimeType ? { type:mimeType } : undefined);
-          if (!blob.size) throw new Error('A gravação não produziu dados de áudio.');
-          decodedBuffer = await audioContext.decodeAudioData(await blob.arrayBuffer());
+          decodedBuffer = await decodeRecordedChunks(recorder, recordingChunks);
         } catch (error) {
           console.error('Falha ao processar o áudio gravado:', error);
           recordingStatus.textContent = recordedBuffer
@@ -2787,6 +3456,10 @@
       }
 
       async function toggleUserRecording() {
+        if (wordRecordingBusy) {
+          recordingStatus.textContent = 'Termine primeiro a gravação da palavra.';
+          return;
+        }
         if (mediaRecorder && mediaRecorder.state === 'recording') {
           recordToggle.disabled = true;
           recordingStatus.textContent = 'Preparando seu áudio...';
@@ -2803,6 +3476,7 @@
 
         recordingBusy = true;
         recordingError = null;
+        updatePhraseControls();
         recordToggle.disabled = true;
         recordToggle.textContent = 'Aguardando microfone...';
         recordPreview.disabled = true;
@@ -2810,15 +3484,10 @@
         recordingStatus.textContent = 'Solicitando acesso ao microfone...';
         try {
           ensureAudio();
+          stopPhrasePlayback();
           stopRecordedSources();
           recordingStream = await navigator.mediaDevices.getUserMedia({ audio:true });
-          const Recorder = window.MediaRecorder;
-          const mimeType = typeof Recorder.isTypeSupported === 'function'
-            ? ['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus'].find(type => Recorder.isTypeSupported(type))
-            : '';
-          mediaRecorder = mimeType
-            ? new Recorder(recordingStream, { mimeType })
-            : new Recorder(recordingStream);
+          mediaRecorder = createMediaRecorder(recordingStream);
           recordingChunks = [];
           const activeRecorder = mediaRecorder;
           activeRecorder.addEventListener('dataavailable', event => {
@@ -2978,7 +3647,11 @@
               shouldAnimate = true;
             }
           } else if (character.role === 'sample') {
-            if (pattern === 0) shouldAnimate = playRecordedAudio(time);
+            if (pattern === 0) {
+              shouldAnimate = character.id === 'user-phrase'
+                ? playUserPhrase(time)
+                : playRecordedAudio(time);
+            }
           } else if (effectSteps.includes(pattern) && !character.sings) {
             const note = currentTheme.melody[(pattern + index) % currentTheme.melody.length];
             playVoice('effect', time, scale[note] * 2, .22, character.timbre);
@@ -3103,6 +3776,25 @@
         setTimeout(() => stage.classList.remove('beat'), 420);
       }
 
+      function scheduleHeadNod(stage) {
+        const delay = 1400 + Math.random() * 3000;
+        window.setTimeout(() => {
+          if (!stage.isConnected) return;
+          if (!stage.classList.contains('muted')) {
+            const tilt = (Math.random() < .5 ? -1 : 1) * (4 + Math.random() * 5);
+            const duration = 420 + Math.random() * 240;
+            stage.style.setProperty('--head-tilt', `${tilt.toFixed(1)}deg`);
+            stage.style.setProperty('--head-rebound', `${(tilt * -.45).toFixed(1)}deg`);
+            stage.style.setProperty('--head-duration', `${duration.toFixed(0)}ms`);
+            stage.classList.add('head-nod');
+            window.setTimeout(() => {
+              if (stage.isConnected) stage.classList.remove('head-nod');
+            }, duration);
+          }
+          scheduleHeadNod(stage);
+        }, delay);
+      }
+
       function playTone(type, time, frequency, duration) {
         if (!audioContext || !masterGain) return;
 
@@ -3198,6 +3890,7 @@
       document.querySelector('#clearStage').addEventListener('click', () => {
         stopAliceSinging();
         stopRecordedSources();
+        stopPhrasePlayback();
         aliceBarsSinceLine = 0;
         slots.fill(null);
         buildSlots();
@@ -3211,7 +3904,10 @@
 
       document.querySelector('#masterMute').addEventListener('click', event => {
         masterMuted = !masterMuted;
-        if (masterMuted) stopAliceSinging();
+        if (masterMuted) {
+          stopAliceSinging();
+          stopPhrasePlayback();
+        }
         if (masterGain) masterGain.gain.setTargetAtTime(masterMuted ? 0 : volume, audioContext.currentTime, .02);
         renderAliceLyrics();
         updateBandExperience();
@@ -3230,6 +3926,7 @@
       recordPreview.addEventListener('click', () => {
         if (!recordedBuffer || recordingBusy) return;
         ensureAudio();
+        stopPhrasePlayback();
         stopRecordedSources();
         if (playRecordedAudio(audioContext.currentTime + .04, true)) {
           recordingStatus.textContent = 'Reproduzindo seu áudio...';
@@ -3248,12 +3945,41 @@
         resetRecordingControls();
       });
 
+      phraseWordRecord.addEventListener('click', togglePhraseWordRecording);
+      phraseWordList.addEventListener('click', handlePhraseWordAction);
+      phrasePreview.addEventListener('click', previewPhrase);
+      phraseClear.addEventListener('click', () => {
+        stopPhrasePlayback();
+        phraseWords.length = 0;
+        slots.forEach((data, index) => {
+          if (data && data.id === 'user-phrase') removeCharacter(index);
+        });
+        renderPhraseWords();
+        buildCharacterStrip();
+        updateAllCharacterCards();
+        updateBandExperience();
+        phraseStatus.textContent = 'Sua frase foi apagada da sessão atual.';
+      });
+      phraseWordInput.addEventListener('keydown', event => {
+        if (event.key === 'Enter') {
+          event.preventDefault();
+          togglePhraseWordRecording();
+        }
+      });
+      phraseEffect.addEventListener('change', () => {
+        stopPhrasePlayback();
+        phraseStatus.textContent = `Estilo da voz: ${phraseEffect.options[phraseEffect.selectedIndex].text}.`;
+      });
+
       const volumeRange = document.querySelector('#volumeRange');
       const volumeOutput = document.querySelector('#volumeOutput');
       volumeRange.addEventListener('input', event => {
         volume = Number(event.target.value)/100;
         volumeOutput.value = `${event.target.value}%`;
-        if (volume === 0) stopAliceSinging();
+        if (volume === 0) {
+          stopAliceSinging();
+          stopPhrasePlayback();
+        }
         if (masterGain && !masterMuted) masterGain.gain.setTargetAtTime(volume, audioContext.currentTime, .02);
         renderAliceLyrics();
         updateBandExperience();
@@ -3271,6 +3997,7 @@
 
       buildThemeSelector();
       buildSlots();
+      renderPhraseWords();
       buildCharacterStrip();
       renderAliceLyrics();
       updateBandExperience();

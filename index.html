@@ -528,25 +528,16 @@
       transform:translate(-50%,-50%);
       transform-origin:center;
     }
-    body[data-theme="alice"] .stage-character.beat,
-    body[data-theme="cyber"] .stage-character.beat,
-    body[data-theme="beat"] .stage-character.beat { animation:characterBeatCentered .2s ease-out; }
     body[data-theme="alice"] .character-art.has-sprite,
     body[data-theme="cyber"] .character-art.has-sprite,
     body[data-theme="beat"] .character-art.has-sprite {
       --sprite-scale:.94;
-      --sprite-beat-scale:.98;
       top:50%;
       bottom:auto;
       width:108px;
       height:176px;
       transform:translate(-50%,-50%) scale(var(--sprite-scale));
       transform-origin:center;
-    }
-    body[data-theme="alice"] .stage-character.beat .character-art.has-sprite,
-    body[data-theme="cyber"] .stage-character.beat .character-art.has-sprite,
-    body[data-theme="beat"] .stage-character.beat .character-art.has-sprite {
-      animation:aliceSpriteDance .36s ease-in-out;
     }
     .alice-vector { display:block; width:100%; height:100%; overflow:visible; }
     .alice-lid,
@@ -598,9 +589,6 @@
     .stage-character.muted .alice-lid,
     .stage-character.muted .alice-lid-line { animation-play-state:paused; }
 
-    .stage-character.beat { animation: characterBeat .2s ease-out; }
-    body[data-theme="beat"] .stage-character.beat { animation:none; }
-    body[data-theme="beat"] .stage-character.beat .character-art.has-sprite { animation:none; }
     body[data-theme="beat"] .stage-character.beat .alice-svg-arm.left { animation:beatHandLeft .38s ease-in-out; }
     body[data-theme="beat"] .stage-character.beat .alice-svg-arm.right { animation:beatHandRight .38s ease-in-out; }
     body[data-theme="beat"] .stage-character.beat .alice-mouth-open { animation:beatMouthOpen .32s ease-in-out; }
@@ -620,20 +608,6 @@
     }
     .stage-character.muted .mute-icon { display:grid; }
 
-    @keyframes characterBeat {
-      0% { transform: translateX(-50%) translateY(0) scale(1); }
-      48% { transform: translateX(-50%) translateY(-9px) scale(1.04); }
-      100% { transform: translateX(-50%) translateY(0) scale(1); }
-    }
-    @keyframes characterBeatCentered {
-      0% { transform:translate(-50%,-50%) scale(1); }
-      48% { transform:translate(-50%,calc(-50% - 9px)) scale(1.04); }
-      100% { transform:translate(-50%,-50%) scale(1); }
-    }
-    @keyframes aliceSpriteDance {
-      0%,100% { transform:translate(-50%,-50%) scale(var(--sprite-scale)) rotate(0); }
-      50% { transform:translate(-50%,-50%) scale(var(--sprite-beat-scale)) rotate(-2deg); }
-    }
     @keyframes aliceBlink {
       0%,88%,100% { opacity:0; transform:translateY(-7px) scaleY(.08); }
       90%,94% { opacity:1; transform:translateY(0) scaleY(1); }
@@ -1299,7 +1273,6 @@
       body[data-theme="cyber"] .character-art.has-sprite,
       body[data-theme="beat"] .character-art.has-sprite {
         --sprite-scale:.74;
-        --sprite-beat-scale:.78;
         width:108px;
         height:176px;
       }
@@ -1390,7 +1363,6 @@
       body[data-theme="cyber"] .character-art.has-sprite,
       body[data-theme="beat"] .character-art.has-sprite {
         --sprite-scale:.60;
-        --sprite-beat-scale:.64;
         width:112px;
         height:205px;
       }
@@ -1416,7 +1388,6 @@
       body[data-theme="cyber"] .character-art.has-sprite,
       body[data-theme="beat"] .character-art.has-sprite {
         --sprite-scale:.55;
-        --sprite-beat-scale:.59;
       }
     }
 
@@ -1430,7 +1401,6 @@
       body[data-theme="cyber"] .character-art.has-sprite,
       body[data-theme="beat"] .character-art.has-sprite {
         --sprite-scale:.50;
-        --sprite-beat-scale:.54;
       }
       .slot-empty { width:46px; height:46px; }
     }

@@ -16,6 +16,10 @@ Em telas pequenas, deslize os temas e personagens horizontalmente. Use as setas 
 
 A gravação fica somente na memória da página e não é enviada; ela é apagada ao atualizar ou fechar a página. O acesso ao microfone requer uma conexão segura, como o site publicado em HTTPS ou `localhost`.
 
+## Bichos do Beat
+
+O mundo **Bichos do Beat** traz sete personagens originais com batida, percussão, baixo, acordes, melodia, efeitos e voz. Cada um tem animação e timbre próprios; a música usa um groove sincopado novo, sincronizado pelo sequenciador.
+
 ## Executar localmente
 
 ```powershell

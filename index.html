@@ -1415,10 +1415,10 @@
         { id:'alice-purple-mouse', name:'Rato Lilás', species:'mouse', role:'chord', sprite:'purpleMouse', themeOnly:'alice', instrument:'🔔', tint:'#f7efff', color:'#c49be2' },
         { id:'alice-dog', name:'Cão Maré', species:'dog', role:'bass', sprite:'dog', themeOnly:'alice', instrument:'🎸', tint:'#e8fbf8', color:'#72cfbf' },
         { id:'alice-curious', name:'Alice Curiosa', species:'curious', role:'effect', sprite:'alice', themeOnly:'alice', sings:true, instrument:'🎤', tint:'#f1f1f3', color:'#b6b6bd' },
-        { id:'alice-cat', name:'Gata Sol', species:'cat', role:'melody', sprite:'yellowCat', themeOnly:'alice', instrument:'🎵', tint:'#fff5a8', color:'#ffdb26' },
+        { id:'alice-cat', name:'Gata Sol', species:'cat', role:'melody', sprite:'yellowCat', themeOnly:'alice', instrument:'🎵', timbre:'catPluck', tint:'#fff5a8', color:'#ffdb26' },
         { id:'alice-disco', name:'Disco', species:'disco', role:'drums', sprite:'disco', themeOnly:'alice', instrument:'🎙️', tint:'#e8edf8', color:'#34486f' },
-        { id:'alice-vengeance', name:'Vingança', species:'split', role:'effect', sprite:'splitTwin', themeOnly:'alice', instrument:'✨', tint:'#f7e9f8', color:'#aa68c9' },
-        { id:'alice-sisterum', name:'Sisterum', species:'sun', role:'melody', sprite:'sunSister', themeOnly:'alice', instrument:'☀️', tint:'#efffdb', color:'#c8ff6d' },
+        { id:'alice-vengeance', name:'Viverser', species:'split', role:'effect', sprite:'splitTwin', themeOnly:'alice', stepPattern:[0,4,8], instrument:'✨', tint:'#f7e9f8', color:'#aa68c9' },
+        { id:'alice-sisterum', name:'Sisterum', species:'sun', role:'melody', sprite:'sunSister', themeOnly:'alice', instrument:'☀️', timbre:'sunBell', tint:'#efffdb', color:'#c8ff6d' },
         { id:'cyber-bytebot', name:'Byte-Bot', species:'robot', role:'drums', sprite:'cyberBot', themeOnly:'cyber', instrument:'🥁', tint:'#dffaff', color:'#63e8eb' },
         { id:'cyber-ziggy', name:'Ziggy Raposa', species:'fox', role:'percussion', sprite:'cyberFox', themeOnly:'cyber', instrument:'🪇', tint:'#fff0df', color:'#ff875c' },
         { id:'cyber-nix', name:'Nix Gata', species:'cat', role:'bass', sprite:'cyberCat', themeOnly:'cyber', instrument:'🎸', tint:'#dffbff', color:'#55dce8' },
@@ -1844,7 +1844,6 @@
             bodyDetails = `<path d="M47 148 L113 148 L105 193 L80 173 L55 193Z" fill="#72549a" stroke="${outline}" stroke-width="5" stroke-linejoin="round"/><path d="M26 197 Q80 208 134 197" fill="none" stroke="${outline}" stroke-width="6"/>`;
             accessory = `<g><path d="M14 178 L23 194" stroke="${outline}" stroke-width="5" stroke-linecap="round"/><rect x="7" y="165" width="13" height="19" rx="6" transform="rotate(-28 13.5 174.5)" fill="#30333a" stroke="${outline}" stroke-width="4"/><path d="M9 168 L18 164 M10 172 L19 168" stroke="#b8bec8" stroke-width="2"/></g>`;
             hasCollar = false;
-            winkEye = 106;
             forehead = `<path d="M68 51 Q76 42 82 51" fill="none" stroke="${outline}" stroke-width="4" stroke-linecap="round"/>`;
             break;
           case 'sunSister':
@@ -2320,6 +2319,7 @@
         slots.forEach((data, index) => {
           if (!data || data.muted) return;
           const character = characters.find(item => item.id === data.id);
+          const effectSteps = character.stepPattern || rhythm.effect;
           let shouldAnimate = false;
           if (character.role === 'drums') {
             if (rhythm.kick.includes(pattern)) { playTone('kick', time, 110, .12); shouldAnimate = true; }
@@ -2349,11 +2349,11 @@
               if (character.sings && currentTheme.id !== 'alice') {
                 playThemeSinger(time, scale[note], .19);
               } else {
-                playVoice('melody', time, scale[note], .19);
+                playVoice('melody', time, scale[note], .19, character.timbre);
               }
               shouldAnimate = true;
             }
-          } else if (rhythm.effect.includes(pattern) && !character.sings) {
+          } else if (effectSteps.includes(pattern) && !character.sings) {
             const note = currentTheme.melody[(pattern + index) % currentTheme.melody.length];
             playVoice('effect', time, scale[note] * 2, .22);
             shouldAnimate = true;
@@ -2413,7 +2413,7 @@
         vibrato.stop(end + .02);
       }
 
-      function playVoice(role, time, frequency, duration) {
+      function playVoice(role, time, frequency, duration, timbre = currentTheme.voice) {
         if (!audioContext || !masterGain) return;
         const voices = {
           soft:{ wave:'sine', cutoff:5200, level:.16, release:1.35 },
@@ -2425,9 +2425,11 @@
           warm:{ wave:'triangle', cutoff:1500, level:.16, release:1.8 },
           brass:{ wave:'sawtooth', cutoff:3000, level:.085, release:1.15 },
           underwater:{ wave:'sine', cutoff:2400, level:.14, release:2.1 },
-          musicbox:{ wave:'sine', cutoff:8500, level:.14, release:1.5 }
+          musicbox:{ wave:'sine', cutoff:8500, level:.14, release:1.5 },
+          catPluck:{ wave:'triangle', cutoff:4200, level:.14, release:.8 },
+          sunBell:{ wave:'sine', cutoff:8600, level:.13, release:1.6 }
         };
-        const profile = voices[currentTheme.voice];
+        const profile = voices[timbre];
         const oscillator = audioContext.createOscillator();
         const filter = audioContext.createBiquadFilter();
         const gain = audioContext.createGain();
@@ -2446,7 +2448,7 @@
         oscillator.start(time);
         oscillator.stop(end + .02);
 
-        if (role === 'melody' && ['orchestral','musicbox','soft'].includes(currentTheme.voice)) {
+        if (role === 'melody' && ['orchestral','musicbox','soft','sunBell'].includes(timbre)) {
           const overtone = audioContext.createOscillator();
           const overtoneGain = audioContext.createGain();
           overtone.type = 'sine';
